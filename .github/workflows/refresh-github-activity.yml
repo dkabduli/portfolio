@@ -1,0 +1,44 @@
+name: Refresh GitHub activity
+
+# Rebuilds the site each day with a fresh snapshot of the GitHub contribution
+# calendar and publishes it to the gh-pages branch (same as `npm run deploy`).
+on:
+  schedule:
+    - cron: '0 10 * * *' # 10:00 UTC daily (5-6am Eastern)
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: npm ci
+
+      - name: Snapshot contribution calendar
+        run: npm run github:contributions
+
+      - run: npm run build
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          commit_message: 'Daily refresh of GitHub activity'
