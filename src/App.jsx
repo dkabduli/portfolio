@@ -142,9 +142,12 @@ const EXPERIENCE = [
       'Eliminated manual shared-mailbox triage by building a scheduled **Python** service that reads **Microsoft 365** mail via **Microsoft Graph**, deduplicates processed messages, auto-creates and routes **Taiga** tickets, and posts **Teams** notifications — hardened by **25 automated tests** and a safe-by-default dry-run mode before production rollout.',
       'Reduced ticket intake overhead across **10+ infrastructure service areas** by designing and deploying an **n8n** automated routing workflow that eliminated duplicate creation and centralized unassigned work into a shared queue—validated against **25+ production-ready NetOps tickets** under SSC change-control approval.',
       'Achieved zero-data-loss platform migration of **n8n** (**7 active workflows**) and **DocuSeal** from **dev01** to **app01**—verified across **120 templates**, **251 completed documents**, and **494 storage objects** via database dump/restore, blob sync, and row-count parity checks—cutting deployment recovery time from **20–30 min** to **under 10 min**.',
+      'Led the next production release of the platform as the **GC WiFi Deployment** app: a **bilingual English/French** experience with SLA-aware work queues, encrypted client links, floor-by-floor coverage intake, packaged exports with **checksums**, and an accessibility pass covering keyboard, focus and **dark mode**.',
+      'Built **Work Load Management** reporting that normalizes large **Clarity** exports in **Python**, runs on **Ansible Automation Platform**, and publishes **Power BI**-ready datasets to **SharePoint** through **Microsoft Graph**, with **SHA-256** read-back checks confirming every upload.',
+      'Unblocked production releases by tracing failures across **Podman** containers, **Prisma** migrations and **PostgreSQL** readiness, then wrote tagged-release deployment and rollback runbooks for Dev and Production.',
     ],
     roleContext:
-      'Operated inside SSC platform engineering under federal change-control constraints—every deployment touched production-facing services requiring documented testing, approval workflows, and service-owner sign-off before going live. Scope spanned full-stack application delivery (**Next.js**, **Prisma**, **PostgreSQL**), mailbox automation (**Python**, **Microsoft Graph**, **Taiga**), and platform work across **n8n**, **DocuSeal**, **Ansible AAP**, **GitLab CI**, and **HashiCorp Vault** alongside internal ITSM and ticketing systems. Work involved **Docker**-based container deployments, **Microsoft Entra SAML SSO** integration, and multi-hop **SSH** jump configurations across SSC network boundaries—all reviewed against the security baseline prior to production rollout.',
+      'Operated inside SSC platform engineering under federal change-control constraints—every deployment touched production-facing services requiring documented testing, approval workflows, and service-owner sign-off before going live. Scope spanned full-stack application delivery (**Next.js**, **Prisma**, **PostgreSQL**), mailbox automation (**Python**, **Microsoft Graph**, **Taiga**), reporting pipelines (**Clarity**, **SharePoint**, **Power BI**), and platform work across **n8n**, **DocuSeal**, **Ansible AAP**, **GitLab CI**, and **HashiCorp Vault** alongside internal ITSM and ticketing systems. Work involved **Docker**-based container deployments, **Microsoft Entra SAML SSO** integration, and multi-hop **SSH** jump configurations across SSC network boundaries—all reviewed against the security baseline prior to production rollout.',
     detailDepth: [
       {
         title: 'CWS Intake App — production intake platform',
@@ -159,6 +162,37 @@ const EXPERIENCE = [
           '**PostgreSQL** full-text search and trigram indexes across request text, departments, civic addresses, contacts, floors, notes, and site details — fast dashboard filtering and request lookup.',
           'Release hardening through **5 quality gates**: **TypeScript** typecheck, production build, **Vitest** unit tests, **Playwright** E2E tests, and local smoke testing through `/api/health` — plus deployment docs covering the **Docker** pre-production flow, certificate handling, and regression matrices.',
         ],
+      },
+      {
+        title: 'GC WiFi Deployment Platform: the next release',
+        text: 'After the first launch, the intake app grew into the **GC WiFi Deployment** platform used to intake, review and track enterprise Wi-Fi deployments. Led the enhancement and production release, turning client and stakeholder feedback into scoped changes without breaking existing workflows.',
+        bullets: [
+          '**Bilingual English/French** experience across dashboards, forms, audit history, client links and settings, with translation audits so French labels never truncate or overlap.',
+          'Clear ownership with primary assignees, due dates and **SLA** visibility, plus queues for my work, unassigned, upcoming and overdue requests and stale-request indicators.',
+          'Rebuilt dashboard search and filtering with responsive layouts, pagination and filters saved in the URL.',
+          'Secure client links with **encryption**, passwords, expiry, link replacement and delivery history.',
+          'Floor-by-floor coverage intake for EWS and hybrid buildings (floor plans, photos, room, wall and ceiling details, concurrent users), moved from dense tables into focused dialogs.',
+          'Exports that package request data, floor plans, photos and documents with an attachment manifest, file metadata and **checksums**.',
+          'A **Report a problem** flow with screenshots, readable reference IDs and email notifications, and Government of Canada styled email templates.',
+          'Accessibility work: a guided onboarding tour with reduced-motion support, account-saved **light/dark mode** rendered on the server, and consistent modal behaviour (Escape to close, focus handling, scroll lock).',
+          'Checked in a real browser at every step, backed by unit tests, type checks, production builds and **Playwright** smoke tests.',
+        ],
+      },
+      {
+        title: 'Work Load Management reporting',
+        text: 'Built the data path from **Clarity** project records to **Power BI**, so workload reporting runs on validated data instead of hand-copied spreadsheets.',
+        bullets: [
+          '**Python** normalization and validation for Clarity CSV exports with thousands of rows: duplicates, blank values, stable keys and long text fields.',
+          'Parent and child records extracted separately so project, partner and related data keep their lineage in reports.',
+          'Extracts checked field by field against the Clarity UI before being offered as report sources.',
+          'Runs on **Ansible Automation Platform** and publishes to **SharePoint** through **Microsoft Graph**, with **SHA-256** checksums and read-back checks confirming each upload.',
+          'Status reports that keep validated extraction, file delivery, scheduling and report refresh separate, so nothing is called done before it is proven.',
+          'Mapped the API permissions and endpoints still missing before full automation, and wrote a phased plan for read-only ingestion, scheduled refresh and rollback.',
+        ],
+      },
+      {
+        title: 'Production releases and recovery',
+        text: 'Resolved production deployment failures involving **Podman** container conflicts, stale migration containers, network aliases, **PostgreSQL** readiness, **Prisma** connectivity and environment drift. Turned the fixes into repeatable Dev and Production runbooks: exact release tags, commit checks, migration status, container health and rollback steps. Credentials, tokens and generated exports stay out of repositories and logs.',
       },
       {
         title: 'Mailbox-to-Taiga integration',
