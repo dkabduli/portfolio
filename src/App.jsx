@@ -450,7 +450,7 @@ const PROJECTS = [
     year: '2026–27',
     status: 'Ongoing',
     description:
-      'Capstone team project: three isolated 5G network slices (passenger broadband, ultra-low-latency station safety and operator management) sharing one physical backhaul, built with Free5GC, UERANSIM and Containerlab. Per-slice QoS cut the safety slice\'s latency from 53.9 ms to 0.10 ms while another slice flooded the link, and isolation tests show no cross-slice reachability.',
+      'Capstone team project: three isolated 5G network slices (passenger broadband, ultra-low-latency station safety and operator management) sharing one physical backhaul, built with Free5GC, UERANSIM and Containerlab. The full 5G core now runs all three slices, each capped by the 5G core\'s own subscriber policy. Per-slice QoS cut the safety slice\'s latency from 53.9 ms to 0.10 ms while another slice flooded the link, and isolation tests show no cross-slice reachability.',
     tags: ['5G Core', 'Free5GC', 'Containerlab', 'FRR', 'Linux QoS', 'Python'],
     image: `${BASE}images/capstone-3d-map.jpg`,
     fallback: `${BASE}images/capstone-network-overview.jpg`,
@@ -467,15 +467,15 @@ const PROJECTS = [
     sidebarNarrative:
       'If slices share the same hardware, is the separation real? The project answers with measurements, not diagrams: a compromised device on the passenger slice cannot reach the safety systems, and cannot slow them down by flooding the link.',
     summary:
-      'A shared mobile network has to serve customers with incompatible needs: passengers want bandwidth, safety systems want near-zero delay, and the operator\'s own systems must always work. **5G network slicing** runs separate logical networks over the same hardware. The project builds three slices for an O-Train station (**eMBB** passenger broadband, **URLLC** station safety and dispatch over MQTT, and an operator **management** slice for billing and monitoring), each separated end to end from the radio to its own data network, and measures whether that separation holds up under attack.',
+      'A shared mobile network has to serve customers with incompatible needs: passengers want bandwidth, safety systems want near-zero delay, and the operator\'s own systems must always work. 5G network slicing runs separate logical networks over the same hardware. The project builds three slices for an O-Train station (eMBB passenger broadband, URLLC station safety and dispatch over MQTT, and an operator management slice for billing and monitoring), each separated end to end from the radio to its own data network, and measures whether that separation holds up under attack.',
     humanSummary: [
       {
         label: 'Status',
-        value: 'In progress · phase 1 transport lab verified',
+        value: 'In progress · Progress Update 1 presented Dec 3 · native 5G QoS sprint nearly done',
       },
       {
         label: 'Stack',
-        value: 'Free5GC v4.2.3 · UERANSIM · Containerlab · FRR',
+        value: 'Free5GC v4.3.0 · UERANSIM · Containerlab · FRR',
       },
     ],
     incidentFlow: [
@@ -489,14 +489,17 @@ const PROJECTS = [
       },
       {
         title: '3. Core',
-        text: 'A separate UPF and data network per slice, with each subscriber permitted only its own slice. Configured, with validation on the full 5G core in progress.',
+        text: 'A separate SMF, UPF and data network per slice, with each subscriber permitted only its own slice and denied any other. Running on the full 5G core, where each slice\'s bandwidth cap comes from its subscriber record and is enforced by its UPF.',
       },
     ],
     deepDive: [
       'With one slice saturating the shared **200 Mbit/s** backhaul, per-slice **HTB** queues cut the safety slice\'s median latency from **53.90 ms** to **0.10 ms**, **518×** lower, while the flooding slice\'s own throughput rose from 177 to **193 Mbit/s**.',
       'The guarantee held flat from **1 to 50** concurrent sessions per slice: about **0.13 ms** for the safety slice versus **57 ms** on a shared queue, with Jain fairness of **0.999** or better.',
       'Isolation tests regenerate on every run: each slice reaches only its own services, all **6** device-to-device paths are blocked, and **5/5** spoofed packets are dropped at the access router.',
-      'Next: running the full **Free5GC** core with **UERANSIM** on a department lab server, to test slice admission, registration load and control-plane security.',
+      'After supervisor feedback at Progress Update 1, moved the QoS decision into the **5G core** itself. With every Linux queue removed, each slice is still capped at its own session **AMBR** (**100 / 60 / 40 Mbit/s**), set in the subscriber record and pushed to the **UPF** over **PFCP**. Changing one number in one record moved the measured cap from **41.4** to **25.9 Mbit/s**.',
+      'Re-measured the safety slice on its tail, not just its median: over **5000 samples** under a flood, **p50** fell from **8.69 ms** to **0.187 ms** and **p99** from **11.9 ms** to **3.64 ms**. The gain shrinks further out the tail, and we report that shape rather than the best number.',
+      'Found that **Free5GC** cannot carry a guaranteed-bit-rate 5QI (the gNB rejects the flow), so the safety slice uses **5QI 69**. Recorded as a finding instead of worked around.',
+      'Next: moving the lab onto a dedicated **Dell PowerEdge** server (installed, waiting on a network port), then **TLS** between core functions, scaling to **50** real UEs, Progress Update 2 in **February** and the Project Fair in **April 2027**.',
     ],
     screenshots: [
       {
@@ -524,6 +527,7 @@ const PROJECTS = [
     sidebarFacts: [
       '518× lower latency for the safety slice under load',
       'No cross-slice reachability; 5/5 spoofed packets dropped',
+      'Bandwidth caps enforced by the 5G core, with Linux queues removed',
       'Free5GC, UERANSIM and Containerlab',
       'Team of 5, supervised by Prof. Ashraf Matrawy',
     ],
