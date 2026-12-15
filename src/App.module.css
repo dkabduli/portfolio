@@ -646,21 +646,6 @@
   box-shadow: 0 2px 8px rgba(61, 79, 107, 0.04);
 }
 
-.aboutInfoItemAccent {
-  border-color: rgba(37, 99, 235, 0.3);
-  border-left: 3px solid var(--accent);
-  background: rgba(238, 243, 255, 0.5);
-}
-
-.aboutInfoLabel {
-  color: var(--mist);
-  font-family: var(--font-mono-alt);
-  font-size: 0.7rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
 .aboutInfoValue {
   color: var(--navy);
   font-size: 1.25rem;
@@ -3830,4 +3815,72 @@
     max-width: 240px;
     height: auto;
   }
+}
+
+/* About: same outlined cards as the rest of the page. The text column sets the row height and
+   the portrait fills it, so the info cards are only as tall as their content. */
+.aboutStatsRow {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.aboutRightCol,
+.aboutInfoRow {
+  gap: 16px;
+}
+
+.aboutStatsRow .aboutPortraitFrame {
+  position: relative;
+  min-height: 320px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.aboutStatsRow .aboutPortrait {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.aboutInfoItem {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.aboutInfoTag {
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* The 2px gaps show the ink background, which draws the dividers at every column count. */
+.aboutStatsRow .statsGrid {
+  gap: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.aboutStatsRow .statCard {
+  align-content: start;
+  border: 0;
+  box-shadow: none;
+}
+
+.aboutStatsRow .statCard:hover {
+  transform: none;
+  background: var(--accent-light);
+  box-shadow: none;
+}
+
+.aboutBio {
+  border-top: 2px solid var(--ink);
 }

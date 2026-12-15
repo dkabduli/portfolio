@@ -1786,10 +1786,13 @@ export default function App() {
                       <span className={styles.aboutInfoTag}>English · Urdu</span>
                     </div>
                   </div>
-                  <div className={`${styles.aboutInfoItem} ${styles.aboutInfoItemAccent}`}>
+                  <div className={styles.aboutInfoItem}>
                     <img src={`${BASE}images/goc-logo.png`} alt="Government of Canada" className={styles.gocLogo} />
-                    <p className={styles.aboutInfoLabel}>Security Clearance</p>
-                    <p className={styles.aboutInfoSub}>Issued April 2025 · Valid until April 2035</p>
+                    <p className={styles.aboutInfoSub}>Security Clearance · Valid until April 2035</p>
+                    <div className={styles.aboutInfoTags}>
+                      <span className={styles.aboutInfoTag}>Secret level</span>
+                      <span className={styles.aboutInfoTag}>Issued April 2025</span>
+                    </div>
                   </div>
                 </div>
                 <div className={styles.statsGrid}>
