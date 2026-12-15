@@ -66,14 +66,15 @@ const EXPERIENCE = [
     period: 'SEPT 2026 — PRESENT',
     title: 'Founding Software Developer',
     company: '4Ummah',
-    logo: `${BASE}images/4ummah-logo.jpg`,
-    image: `${BASE}images/4ummah-homepage.jpg`,
+    logo: `${BASE}images/4ummah-symbol.png`,
+    image: `${BASE}images/4ummah-home.jpg`,
     imageAlt: '4Ummah homepage: "Digital home of the Muslim ecosystem", with a wall of listed app icons',
     imageNatural: true,
+    link: { label: 'Visit 4ummah.co', href: 'https://4ummah.co' },
     highlights: [
       'Built the organisation side **end to end**, from registration and admin review to job postings, on **Next.js** and **Supabase**.',
       'Pulled real listings in automatically: job postings from company **applicant tracking systems** and apps from the **App Store**.',
-      '**100+ commits** shipped through code review on a team of **5 developers**.',
+      'Built the **events** browse and the experience filter for **jobs**, with **100+ commits** shipped through code review on a team of **5**.',
     ],
     timelineBullets: [
       'Built the organisation experience end to end on **Next.js 16**, **React 19** and **Supabase**: registration with a guidelines agreement, an admin review queue, takedown and reinstatement, a reapply path for declined organisations, and organisation-level job publishing.',
@@ -81,10 +82,12 @@ const EXPERIENCE = [
       'Built importers that pull job postings from company **applicant tracking systems** and fill product listings and screenshots from the **App Store**, with checks that refuse redirects onto private hosts.',
       'Added the search foundations a directory depends on: **structured data** for jobs, products, events and companies, plus a **sitemap** and **robots** rules behind an indexing switch.',
       'Audited session, route and **Postgres Row Level Security** boundaries and revoked access nobody needed.',
-      'Redesigned the home, events and organisation pages with a new display typeface and warm palette, and added admin tools for featuring listings.',
+      'Turned events into a browse **filtered in the database** and grouped by how soon things are, with cards that show each event in the **viewer\'s local time**, and kept cancelled events out of the sitemap.',
+      'Added **experience-level filtering** to the jobs directory, a clearer status card on the organisation dashboard, and website and **LinkedIn** checks on organisation registration.',
+      'Led an earlier redesign of the home, events and organisation pages, and added admin tools for featuring listings.',
     ],
     roleContext:
-      '4Ummah is building digital infrastructure for the global Muslim community, starting with a searchable directory of Muslim-built products and jobs. Joined the core team as a software developer in the main **Next.js** and **Supabase** monorepo, shipping **100+ commits** alongside **4 other developers**. Work is planned in **Jira** sprints and every change goes through a pull request reviewed by the lead developer. The project keeps strict rules: authorization is enforced in **Postgres Row Level Security** and column grants, applied migrations are never edited, and all database access runs through a single services layer.',
+      '4Ummah is building digital infrastructure for the global Muslim community, starting with a searchable directory of Muslim-built products, jobs and events, now live at **4ummah.co**. Joined the core team as a software developer in the main **Next.js** and **Supabase** monorepo, shipping **100+ commits** alongside **4 other developers**. Work is planned in **Jira** sprints and every change goes through a pull request reviewed by the lead developer. The project keeps strict rules: authorization is enforced in **Postgres Row Level Security** and column grants, applied migrations are never edited, and all database access runs through a single services layer.',
     detailDepth: [
       {
         title: 'The organisation side, end to end',
@@ -103,6 +106,16 @@ const EXPERIENCE = [
           'Job postings pulled from company **applicant tracking systems**, matched to verified organisations by slug, with only published roles shown.',
           'Product listings, logos and screenshots filled from the **App Store**, querying the right storefront for each app.',
           'Fetching that refuses a redirect onto a private host before following it, so the importer cannot be pointed at internal services.',
+        ],
+      },
+      {
+        title: 'Events and jobs people can browse',
+        text: 'Once listings were in, people needed to find the right one. Built the browsing side of events and tightened how jobs are filtered.',
+        bullets: [
+          'Events filtered in the **database** instead of the browser, and grouped by how soon they happen.',
+          'Event cards that show the time in the **viewer\'s own time zone**, including for repeating events.',
+          'A venue picker on the event form, with a way to request a venue that is not listed yet.',
+          'Jobs filtered by **experience level**. Roles with no listed level stay visible until someone filters by level.',
         ],
       },
       {
@@ -450,7 +463,7 @@ const PROJECTS = [
     year: '2026–27',
     status: 'Ongoing',
     description:
-      'Capstone team project: three isolated 5G network slices (passenger broadband, ultra-low-latency station safety and operator management) sharing one physical backhaul, built with Free5GC, UERANSIM and Containerlab. The full 5G core now runs all three slices, each capped by the 5G core\'s own subscriber policy. Per-slice QoS cut the safety slice\'s latency from 53.9 ms to 0.10 ms while another slice flooded the link, and isolation tests show no cross-slice reachability.',
+      'Capstone team project: three isolated 5G network slices (passenger broadband, ultra-low-latency station safety and operator management) sharing one physical backhaul, built with Free5GC, UERANSIM and Containerlab. The full 5G core now runs all three slices, each capped by the 5G core\'s own subscriber policy. With another slice flooding a 45 Mbit/s link, QoS on that link cut the safety slice\'s median latency from 56.8 ms to 0.52 ms, and isolation tests show no cross-slice reachability.',
     tags: ['5G Core', 'Free5GC', 'Containerlab', 'FRR', 'Linux QoS', 'Python'],
     image: `${BASE}images/capstone-3d-map.jpg`,
     fallback: `${BASE}images/capstone-network-overview.jpg`,
@@ -471,7 +484,7 @@ const PROJECTS = [
     humanSummary: [
       {
         label: 'Status',
-        value: 'In progress · Progress Update 1 presented Dec 3 · native 5G QoS sprint nearly done',
+        value: 'In progress · all three slices running on a dedicated Dell server · Progress Update 2 in February',
       },
       {
         label: 'Stack',
@@ -485,7 +498,7 @@ const PROJECTS = [
       },
       {
         title: '2. Transport',
-        text: 'A VRF per slice with no route leaking, explicit source filters, and a per-slice HTB queue so a flood in one slice cannot starve another.',
+        text: 'A VRF per slice with no route leaking, explicit source filters, and a per-slice HTB class with fq_codel, so a flood in one slice cannot build a queue that delays another.',
       },
       {
         title: '3. Core',
@@ -493,13 +506,14 @@ const PROJECTS = [
       },
     ],
     deepDive: [
-      'With one slice saturating the shared **200 Mbit/s** backhaul, per-slice **HTB** queues cut the safety slice\'s median latency from **53.90 ms** to **0.10 ms**, **518×** lower, while the flooding slice\'s own throughput rose from 177 to **193 Mbit/s**.',
-      'The guarantee held flat from **1 to 50** concurrent sessions per slice: about **0.13 ms** for the safety slice versus **57 ms** on a shared queue, with Jain fairness of **0.999** or better.',
-      'Isolation tests regenerate on every run: each slice reaches only its own services, all **6** device-to-device paths are blocked, and **5/5** spoofed packets are dropped at the access router.',
-      'After supervisor feedback at Progress Update 1, moved the QoS decision into the **5G core** itself. With every Linux queue removed, each slice is still capped at its own session **AMBR** (**100 / 60 / 40 Mbit/s**), set in the subscriber record and pushed to the **UPF** over **PFCP**. Changing one number in one record moved the measured cap from **41.4** to **25.9 Mbit/s**.',
-      'Re-measured the safety slice on its tail, not just its median: over **5000 samples** under a flood, **p50** fell from **8.69 ms** to **0.187 ms** and **p99** from **11.9 ms** to **3.64 ms**. The gain shrinks further out the tail, and we report that shape rather than the best number.',
-      'Found that **Free5GC** cannot carry a guaranteed-bit-rate 5QI (the gNB rejects the flow), so the safety slice uses **5QI 69**. Recorded as a finding instead of worked around.',
-      'Next: moving the lab onto a dedicated **Dell PowerEdge** server (installed, waiting on a network port), then **TLS** between core functions, scaling to **50** real UEs, Progress Update 2 in **February** and the Project Fair in **April 2027**.',
+      'Measured on the full system, running on our server: with one slice flooding a shared **45 Mbit/s** link, the safety slice\'s median latency fell from **56.8 ms** to **0.52 ms** (**109×**) and its **p95** from **61.1 ms** to **1.00 ms**, against a single shared first-in, first-out queue.',
+      'Then we tested what earns that result. Over **5,000 samples** per mode at **50 Mbit/s**, a single shared **fq_codel** queue with no slice awareness reached **0.643 ms**, close to the **0.521 ms** of per-slice classes. Most of the gain comes from **keeping the queue short**, not from slicing itself.',
+      'Reliability shows the same pattern: over **1.25 million** packets per mode, loss fell from about **1 in 457** to about **1 in 312,000** with the shared fq_codel queue and **1 in 208,000** with per-slice classes, both inside the **1 in 100,000** target.',
+      'What the **5G core** does enforce is bandwidth. With every Linux queue removed, each slice is still capped at its own session **AMBR** (**100 / 60 / 40 Mbit/s**), set in the subscriber record and pushed to the **UPF** over **PFCP**. Changing one number in one record moved the measured cap from **41.4** to **25.9 Mbit/s**.',
+      'Isolation tests in the transport lab: each slice reaches only its own services, all **6** device-to-device paths are blocked, and **5/5** spoofed packets are dropped at the access router.',
+      'Found a bug in **Free5GC** itself: its session manager left the delay-critical **5QIs (82 to 90)** off its guaranteed-bit-rate list, so the base station rejected those sessions. Reported it upstream and opened a pull request with a fix and a test, now awaiting review. Our safety slice uses **5QI 69** in the meantime.',
+      'Captured the core\'s internal traffic over **TLS 1.3**, with **0** readable HTTP/2 frames against **36** without it. Free5GC cannot run TLS and **OAuth2** together, because its functions cannot present client certificates, so the lab runs with OAuth2 day to day.',
+      'Next: broader security testing, scaling to **50** registered devices, Progress Update 2 in **February** and the Project Fair in **April 2027**.',
     ],
     screenshots: [
       {
@@ -510,26 +524,31 @@ const PROJECTS = [
         caption: 'An O-Train station: passengers, station safety systems and the operator share one physical network.',
       },
       {
-        src: `${BASE}images/capstone-qos-contention.png`,
-        alt: 'Chart of safety-slice round-trip time with a shared queue versus per-slice HTB while another slice floods the backhaul',
+        src: `${BASE}images/capstone-queue-comparison.png`,
+        alt: 'Bar chart of safety-slice median latency under a flood: 54.6 ms with a shared FIFO queue, 0.643 ms with a shared fq_codel queue, 0.521 ms with per-slice classes',
         eyebrow: 'Measured result',
         title: 'Safety-slice latency under a flood',
-        caption: 'Shared queue versus per-slice HTB while the broadband slice saturates the backhaul.',
+        caption: 'Three ways to queue the same 50 Mbit/s link. Keeping the queue short does most of the work; per-slice classes add a little.',
       },
       {
         src: `${BASE}images/capstone-scale-latency.png`,
         alt: 'Chart of safety-slice latency staying flat from 1 to 50 concurrent sessions',
         eyebrow: 'Scale test',
         title: 'Flat from 1 to 50 sessions',
-        caption: 'The latency guarantee does not erode as sessions are added.',
+        caption: 'Earlier test on the transport lab, before the 5G core was joined: latency stays flat as sessions are added. Flat is one shared FIFO queue, HTB is per-slice classes.',
       },
     ],
     sidebarFacts: [
-      '518× lower latency for the safety slice under load',
+      '56.8 ms to 0.52 ms median latency under a flood (45 Mbit/s link)',
       'No cross-slice reachability; 5/5 spoofed packets dropped',
+      'Bug report and fix submitted to Free5GC (in review)',
       'Bandwidth caps enforced by the 5G core, with Linux queues removed',
       'Free5GC, UERANSIM and Containerlab',
       'Team of 5, supervised by Prof. Ashraf Matrawy',
+    ],
+    resourceLinks: [
+      { label: 'Free5GC bug report', href: 'https://github.com/free5gc/smf/issues/303' },
+      { label: 'Free5GC fix (in review)', href: 'https://github.com/free5gc/smf/pull/307' },
     ],
   },
   {
@@ -1116,6 +1135,14 @@ function ExperienceDetailPage({ job }) {
               <span>{job.period}</span>
               {job.location ? <span>{job.location}</span> : null}
             </div>
+
+            {job.link ? (
+              <div className={styles.projectDetailLinks}>
+                <a href={job.link.href} className={styles.primaryButton} target="_blank" rel="noreferrer">
+                  {job.link.label}
+                </a>
+              </div>
+            ) : null}
 
             <p className={styles.detailLead}>
               The timeline shows the headlines. This page has the full results, the constraints, and the team context.{' '}
