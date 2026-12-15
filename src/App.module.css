@@ -4064,3 +4064,11 @@
     display: none;
   }
 }
+
+.projectSummaryCard {
+  min-width: 0;
+}
+
+.projectSummaryValue {
+  overflow-wrap: anywhere;
+}
