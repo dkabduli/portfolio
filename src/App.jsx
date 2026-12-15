@@ -1531,9 +1531,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!activeExperienceDetail && !activeProjectDetail && !activeResume && !activeWriteup) return
+    if (!activeExperienceDetail && !activeProjectDetail && !activeResume && !activeWriteup && !activeSliceDemo) return
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [activeExperienceDetail, activeProjectDetail, activeResume, activeWriteup])
+  }, [activeExperienceDetail, activeProjectDetail, activeResume, activeWriteup, activeSliceDemo])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'

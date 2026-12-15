@@ -346,3 +346,25 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .table {
+    font-size: 0.875rem;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  .table {
+    font-size: 0.78rem;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: 2px;
+  }
+}
