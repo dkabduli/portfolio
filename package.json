@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "npm run github:contributions && npm run build && gh-pages -d dist",
+    "og:images": "node scripts/og_images.mjs",
     "resume:preview": "python3 scripts/resume_preview.py",
     "github:contributions": "python3 scripts/github_contributions.py"
   },

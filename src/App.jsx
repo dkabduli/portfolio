@@ -7,10 +7,14 @@ import ProjectCarousel from './components/ProjectCarousel'
 import SkillsToolbox from './components/SkillsToolbox'
 import ResumePage from './components/ResumePage'
 import GithubActivity from './components/GithubActivity'
+import BugWriteupPage from './components/BugWriteupPage'
+import { BUG_WRITEUP_PATH, metaForRoute } from './data/pageMeta'
+import { getDetailRoute, isPlainClick, routeHref } from './routes'
 
 const BASE = import.meta.env.BASE_URL || '/'
 const RESUME_URL = `${BASE}resume/Resume.pdf`
-const RESUME_PAGE_HREF = '#/resume'
+const RESUME_PAGE_HREF = routeHref('resume')
+const BUG_WRITEUP_HREF = routeHref(BUG_WRITEUP_PATH)
 const LINKEDIN_URL = contactMethods.find((item) => item.id === 'linkedin')?.href || 'https://linkedin.com'
 const EMAIL_URL = contactMethods.find((item) => item.id === 'email')?.href || 'mailto:'
 const EXPERIENCE_ROUTE_PREFIX = 'experience/'
@@ -66,8 +70,8 @@ const EXPERIENCE = [
     period: 'SEPT 2026 — PRESENT',
     title: 'Founding Software Developer',
     company: '4Ummah',
-    logo: `${BASE}images/4ummah-symbol.png`,
-    image: `${BASE}images/4ummah-home.jpg`,
+    logo: `${BASE}images/4ummah-symbol.webp`,
+    image: `${BASE}images/4ummah-home.webp`,
     imageAlt: '4Ummah homepage: "Digital home of the Muslim ecosystem", with a wall of listed app icons',
     imageNatural: true,
     link: { label: 'Visit 4ummah.co', href: 'https://4ummah.co' },
@@ -142,7 +146,7 @@ const EXPERIENCE = [
     title: 'Infrastructure Dev Intern',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    image: `${BASE}images/ai-intro01.png`,
+    image: `${BASE}images/ai-intro01.webp`,
     imageAlt: 'Infrastructure development and automation',
     imageContain: false,
     highlights: [
@@ -238,7 +242,7 @@ const EXPERIENCE = [
     title: 'NetDevOps Intern',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    image: `${BASE}images/aap-logo.png`,
+    image: `${BASE}images/aap-logo.webp`,
     imageAlt: 'Ansible Automation Platform logo',
     imageContain: true,
     highlights: [
@@ -289,7 +293,7 @@ const EXPERIENCE = [
     title: 'LAN Operations Technician',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    image: `${BASE}images/ssc-switch-upgrade.png`,
+    image: `${BASE}images/ssc-switch-upgrade.webp`,
     imageAlt: 'Abdul Rehman Baseem upgrading switches in a network environment',
     highlights: [
       'Brought **50+ Juniper switches** into security baseline compliance with scripted firmware upgrades.',
@@ -319,7 +323,7 @@ const EXPERIENCE = [
 const EXTRACURRICULARS = [
   {
     org: "Carleton University Muslim Students' Association",
-    logo: `${BASE}images/msa-logo.png`,
+    logo: `${BASE}images/msa-logo.webp`,
     role: 'Resource Director, Islamic Awareness Week',
     period: 'Aug 2026 – Present',
     cause: 'Education',
@@ -346,7 +350,7 @@ const EXTRACURRICULARS = [
   },
   {
     org: 'Relay For Life',
-    logo: `${BASE}images/relayforlife-logo.png`,
+    logo: `${BASE}images/relayforlife-logo.webp`,
     role: 'Member',
     period: 'Dec 2022 – Jun 2023',
     cause: 'Health',
@@ -370,11 +374,11 @@ const PROJECTS = [
       'AI walking companion for blind and low-vision pedestrians. The phone\'s rear camera snapshots the street every 0.8 s, Gemini flags hazards — potholes, curbs, construction, traffic signals — and pre-recorded ElevenLabs voice clips announce them through open-ear headphones about 2 seconds after they appear. A hazard map built from ~1,500 open City of Ottawa 311 reports warns about damage reported ahead. Built at Hack the Hill III.',
     tags: ['Gemini', 'ElevenLabs', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL'],
     featured: true,
-    image: `${BASE}images/visioncompanion-logo.png`,
-    fallback: `${BASE}images/visioncompanion-logo.png`,
+    image: `${BASE}images/visioncompanion-logo-card.webp`,
+    fallback: `${BASE}images/visioncompanion-logo.webp`,
     imagePosition: 'center center',
     detailImage: {
-      src: `${BASE}images/visioncompanion-street-snapshot.jpg`,
+      src: `${BASE}images/visioncompanion-street-snapshot.webp`,
       alt: 'A street snapshot from the VisionCompanion test set: a bilingual stop sign beside a crosswalk at night',
     },
     github: 'https://github.com/dkabduli/VisionCompanion',
@@ -428,7 +432,7 @@ const PROJECTS = [
     ],
     screenshots: [
       {
-        src: `${BASE}images/visioncompanion-near-me.jpg`,
+        src: `${BASE}images/visioncompanion-near-me.webp`,
         alt: 'VisionCompanion home screen with usage steps, a potholes-near-me answer, and the Start walk button',
         portrait: true,
         eyebrow: 'Home screen',
@@ -436,14 +440,14 @@ const PROJECTS = [
         caption: '"Potholes near me" answered with distances and addresses before leaving home.',
       },
       {
-        src: `${BASE}images/visioncompanion-hazard-map.jpg`,
+        src: `${BASE}images/visioncompanion-hazard-map.webp`,
         alt: 'VisionCompanion hazard map of downtown Ottawa with pothole, uneven pavement, and crossing signal filters',
         eyebrow: 'Hazard map',
         title: 'Ottawa 311 reports, mapped',
         caption: 'Open 311 reports and walker-reported hazards stored in Tiger Data, filterable by type and age.',
       },
       {
-        src: `${BASE}images/visioncompanion-signal-path.png`,
+        src: `${BASE}images/visioncompanion-signal-path.webp`,
         alt: 'Diagram of the VisionCompanion pipeline from camera to Gemini to ElevenLabs to headphones',
         eyebrow: 'Architecture',
         title: 'Camera to ear in ~2 seconds',
@@ -465,8 +469,8 @@ const PROJECTS = [
     description:
       'Capstone team project: three isolated 5G network slices (passenger broadband, ultra-low-latency station safety and operator management) sharing one physical backhaul, built with Free5GC, UERANSIM and Containerlab. The full 5G core now runs all three slices, each capped by the 5G core\'s own subscriber policy. With another slice flooding a 45 Mbit/s link, QoS on that link cut the safety slice\'s median latency from 56.8 ms to 0.52 ms, and isolation tests show no cross-slice reachability.',
     tags: ['5G Core', 'Free5GC', 'Containerlab', 'FRR', 'Linux QoS', 'Python'],
-    image: `${BASE}images/capstone-3d-map.jpg`,
-    fallback: `${BASE}images/capstone-network-overview.jpg`,
+    image: `${BASE}images/capstone-3d-map-card.webp`,
+    fallback: `${BASE}images/capstone-network-overview.webp`,
     imagePosition: 'center center',
     github: null,
     external: null,
@@ -517,21 +521,21 @@ const PROJECTS = [
     ],
     screenshots: [
       {
-        src: `${BASE}images/capstone-network-overview.jpg`,
+        src: `${BASE}images/capstone-network-overview.webp`,
         alt: 'Diagram of passengers, station safety systems and the operator sharing one 5G network split into three slices',
         eyebrow: 'Architecture',
         title: 'One network, three slices',
         caption: 'An O-Train station: passengers, station safety systems and the operator share one physical network.',
       },
       {
-        src: `${BASE}images/capstone-queue-comparison.png`,
+        src: `${BASE}images/capstone-queue-comparison.webp`,
         alt: 'Bar chart of safety-slice median latency under a flood: 54.6 ms with a shared FIFO queue, 0.643 ms with a shared fq_codel queue, 0.521 ms with per-slice classes',
         eyebrow: 'Measured result',
         title: 'Safety-slice latency under a flood',
         caption: 'Three ways to queue the same 50 Mbit/s link. Keeping the queue short does most of the work; per-slice classes add a little.',
       },
       {
-        src: `${BASE}images/capstone-scale-latency.png`,
+        src: `${BASE}images/capstone-scale-latency.webp`,
         alt: 'Chart of safety-slice latency staying flat from 1 to 50 concurrent sessions',
         eyebrow: 'Scale test',
         title: 'Flat from 1 to 50 sessions',
@@ -547,6 +551,7 @@ const PROJECTS = [
       'Team of 5, supervised by Prof. Ashraf Matrawy',
     ],
     resourceLinks: [
+      { label: 'How we found the Free5GC bug', href: BUG_WRITEUP_HREF, internal: true },
       { label: 'Free5GC bug report', href: 'https://github.com/free5gc/smf/issues/303' },
       { label: 'Free5GC fix (in review)', href: 'https://github.com/free5gc/smf/pull/307' },
     ],
@@ -559,8 +564,8 @@ const PROJECTS = [
     description:
       'Freelance e-commerce site for a small Arnprior business selling native plants and organic sourdough. Customers browse the catalogue, reserve plants, book a pickup slot for baked goods and pay at pickup, while the owners run products, bake batches, inventory, orders and pickup slots from their own admin dashboard.',
     tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Resend', 'Vercel'],
-    image: `${BASE}images/shop-elsewhere-home.jpg`,
-    fallback: `${BASE}images/shop-elsewhere-home.jpg`,
+    image: `${BASE}images/shop-elsewhere-home-card.webp`,
+    fallback: `${BASE}images/shop-elsewhere-home.webp`,
     imagePosition: 'left center',
     github: null,
     external: 'https://shop-elsewhere-arnprior.vercel.app',
@@ -608,7 +613,7 @@ const PROJECTS = [
     ],
     screenshots: [
       {
-        src: `${BASE}images/shop-elsewhere-home.jpg`,
+        src: `${BASE}images/shop-elsewhere-home.webp`,
         alt: 'Shop Elsewhere Arnprior homepage: "Native plants & sourdough from Arnprior" over a photo of wildflowers and a monarch butterfly',
         eyebrow: 'Storefront',
         title: 'Homepage',
@@ -624,8 +629,8 @@ const PROJECTS = [
     description:
       'Full-stack network replay platform with 12 scripted multi-vendor outage labs across Cisco, Juniper, and Nokia. Step through T1→T5, investigate live topology, correlate root cause from semantic config diffs, and replay what changed before the failure — deployed with GitHub Actions CI on Render.',
     tags: ['FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker', 'Git'],
-    image: `${BASE}images/blackboxnet-dashboard.png`,
-    fallback: `${BASE}images/blackboxnet-dashboard.png`,
+    image: `${BASE}images/blackboxnet-dashboard-card.webp`,
+    fallback: `${BASE}images/blackboxnet-dashboard.webp`,
     imagePosition: 'center center',
     github: 'https://github.com/dkabduli/BlackBoxNet',
     external: 'https://blackboxnet-web.onrender.com',
@@ -677,21 +682,21 @@ const PROJECTS = [
     ],
     screenshots: [
       {
-        src: `${BASE}images/blackboxnet-dashboard.png`,
+        src: `${BASE}images/blackboxnet-dashboard.webp`,
         alt: 'BlackBoxNet dashboard with Nokia VPRN scenario, topology preview, and T1–T5 simulation',
         eyebrow: 'Dashboard',
         title: 'Multi-vendor dashboard',
         caption: 'Nokia VPRN leak scenario on the public Render deployment.',
       },
       {
-        src: `${BASE}images/blackboxnet-incident.png`,
+        src: `${BASE}images/blackboxnet-incident.webp`,
         alt: 'BlackBoxNet incident summary and correlation analysis screen',
         eyebrow: 'Incident investigation',
         title: 'Root cause & correlation',
         caption: 'Correlation narrative before the raw unified diff.',
       },
       {
-        src: `${BASE}images/blackboxnet-outage.png`,
+        src: `${BASE}images/blackboxnet-outage.webp`,
         alt: 'BlackBoxNet root cause and investigation timeline screen',
         eyebrow: 'Evidence layer',
         title: 'Timeline + config diff',
@@ -708,8 +713,8 @@ const PROJECTS = [
     description:
       'Team project: a red-light camera on a bare-metal Arduino Uno, where I designed the circuit and ran the serial testing. It runs a green, amber and red traffic cycle with a 7-segment countdown and a 16×2 LCD, and during red an ultrasonic sensor at the stop line catches cars that cross it, sounding a buzzer and logging the violation over serial. Written at the register level, with no Arduino library calls.',
     tags: ['C/C++', 'ATmega328P', 'Embedded', 'PlatformIO', 'Tinkercad'],
-    image: `${BASE}images/redlight-circuit.png`,
-    fallback: `${BASE}images/redlight-circuit.png`,
+    image: `${BASE}images/redlight-circuit-card.webp`,
+    fallback: `${BASE}images/redlight-circuit.webp`,
     imagePosition: 'center center',
     github: 'https://github.com/dkabduli/redlight-sentinel',
     external: null,
@@ -756,7 +761,7 @@ const PROJECTS = [
     ],
     screenshots: [
       {
-        src: `${BASE}images/redlight-circuit.png`,
+        src: `${BASE}images/redlight-circuit.webp`,
         alt: 'Tinkercad circuit: Arduino Uno wired to an HC-SR04 sensor, traffic LEDs, buttons, a buzzer, a 74HC595 with a 7-segment display and a 16x2 LCD',
         eyebrow: 'Circuit',
         title: 'Full wiring in Tinkercad',
@@ -772,7 +777,7 @@ const PROJECTS = [
     description:
       'IPv6 routing lab exploring EIGRP control-plane behavior on a multi-router Cisco topology — classic and named modes, passive interfaces, route summarization, MD5/HMAC-SHA-256 authentication, and verification-first methodology that explains why routes appear and disappear rather than just pasting config.',
     tags: ['IPv6 EIGRP', 'Routing tuning & security', 'Topology documentation'],
-    image: `${BASE}images/ipv6-network.png`,
+    image: `${BASE}images/ipv6-network-card.webp`,
     fallback: `${BASE}images/ipv6-network-placeholder.svg`,
     imagePosition: 'center center',
     github: null,
@@ -817,7 +822,7 @@ const PROJECTS = [
     ],
     screenshots: [
       {
-        src: `${BASE}images/ipv6-network.png`,
+        src: `${BASE}images/ipv6-network.webp`,
         alt: 'IPv6 EIGRP network topology in Cisco Packet Tracer',
         eyebrow: 'Routing topology',
         title: 'Multi-router IPv6 EIGRP lab',
@@ -907,23 +912,16 @@ function hasExperienceDetails(job) {
 }
 
 const EXPERIENCE_LINKS = EXPERIENCE.filter(hasExperienceDetails).map((job) => ({
-  href: `#/${EXPERIENCE_ROUTE_PREFIX}${job.slug}`,
+  href: routeHref(`${EXPERIENCE_ROUTE_PREFIX}${job.slug}`),
   label: `${job.title} More info`,
   shortLabel: job.title,
 }))
 
 const PROJECT_LINKS = PROJECTS.filter((project) => project.slug).map((project) => ({
-  href: `#/${PROJECT_ROUTE_PREFIX}${project.slug}`,
+  href: routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`),
   label: `${project.name} More info`,
   shortLabel: project.name,
 }))
-
-function getDetailRoute() {
-  if (typeof window === 'undefined') return null
-  const { hash } = window.location
-  if (!hash.startsWith('#/')) return null
-  return hash.slice(2)
-}
 
 function useActiveSection(ids) {
   const [activeSection, setActiveSection] = useState(ids[0] ?? 'about')
@@ -1000,27 +998,27 @@ function LogoMark() {
   return <span className={styles.logoMark}>ARB</span>
 }
 
-function PlaceholderLogo({ src = `${BASE}images/ssc-logo.png` }) {
+function PlaceholderLogo({ src = `${BASE}images/ssc-logo.webp` }) {
   return (
     <span className={styles.companyLogoWrap} aria-hidden="true">
-      <img src={src} alt="" className={styles.companyLogo} />
+      <img src={src} alt="" className={styles.companyLogo} loading="lazy" />
     </span>
   )
 }
 
 const HERO_PHOTOS = [
   {
-    src: `${BASE}images/profile-hero.jpg`,
+    src: `${BASE}images/profile-hero.webp`,
     alt: 'Abdul Rehman Baseem working in a network rack environment',
     className: 'nodeTopLeft',
   },
   {
-    src: `${BASE}images/hero-soccer.png`,
+    src: `${BASE}images/hero-soccer.webp`,
     alt: 'Abdul Rehman Baseem playing soccer indoors',
     className: 'nodeBottomLeft',
   },
   {
-    src: `${BASE}images/hero-car.png`,
+    src: `${BASE}images/hero-car.webp`,
     alt: 'A black sports car on a city street',
     className: 'nodeRight',
   },
@@ -1046,6 +1044,7 @@ function ProjectImage({ project }) {
       src={src}
       alt={`${project.name} project preview`}
       className={styles.projectImage}
+      loading="lazy"
       style={{ objectPosition: project.imagePosition || 'center center' }}
       onError={() => setSrc(project.fallback)}
     />
@@ -1096,9 +1095,16 @@ function ContactMethodIcon({ id }) {
   )
 }
 
-function returnToPortfolio(hash) {
-  window.history.pushState(null, '', hash)
-  window.dispatchEvent(new HashChangeEvent('hashchange'))
+function navigateTo(href) {
+  window.history.pushState(null, '', href)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
+/** Click handler for links that stay inside the app. Cmd/ctrl/middle clicks keep their normal behaviour. */
+const internalNav = (href) => (e) => {
+  if (!isPlainClick(e)) return
+  e.preventDefault()
+  navigateTo(href)
 }
 
 function ExperienceDetailPage({ job }) {
@@ -1107,11 +1113,11 @@ function ExperienceDetailPage({ job }) {
       <header className={styles.detailHeader}>
         <div className={styles.container}>
           <div className={styles.detailNav}>
-            <a href={`#experience-${job.slug}`} className={styles.detailBackLink} onClick={(e) => { e.preventDefault(); returnToPortfolio(`#experience-${job.slug}`) }}>
+            <a href={`${BASE}#experience-${job.slug}`} className={styles.detailBackLink} onClick={internalNav(`${BASE}#experience-${job.slug}`)}>
               ← Back to portfolio
             </a>
             <div className={styles.detailActions}>
-              <a href={RESUME_PAGE_HREF} className={styles.detailResumeLink} onClick={(e) => { e.preventDefault(); returnToPortfolio(RESUME_PAGE_HREF) }}>
+              <a href={RESUME_PAGE_HREF} className={styles.detailResumeLink} onClick={internalNav(RESUME_PAGE_HREF)}>
                 Resume
               </a>
               <a href={LINKEDIN_URL} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
@@ -1220,11 +1226,11 @@ function ProjectDetailPage({ project }) {
       <header className={styles.detailHeader}>
         <div className={styles.container}>
           <div className={styles.detailNav}>
-            <a href="#projects" className={styles.detailBackLink} onClick={(e) => { e.preventDefault(); returnToPortfolio('#projects') }}>
+            <a href={`${BASE}#projects`} className={styles.detailBackLink} onClick={internalNav(`${BASE}#projects`)}>
               ← Back to portfolio
             </a>
             <div className={styles.detailActions}>
-              <a href={RESUME_PAGE_HREF} className={styles.detailResumeLink} onClick={(e) => { e.preventDefault(); returnToPortfolio(RESUME_PAGE_HREF) }}>
+              <a href={RESUME_PAGE_HREF} className={styles.detailResumeLink} onClick={internalNav(RESUME_PAGE_HREF)}>
                 Resume
               </a>
               <a href={LINKEDIN_URL} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
@@ -1263,7 +1269,12 @@ function ProjectDetailPage({ project }) {
                 ) : null}
                 {project.resourceLinks?.map((link) =>
                   link.href === project.external || link.href === project.github ? null : (
-                    <a key={link.href} href={link.href} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className={styles.detailResumeLink}
+                      {...(link.internal ? { onClick: internalNav(link.href) } : { target: '_blank', rel: 'noreferrer' })}
+                    >
                       {link.label}
                     </a>
                   ),
@@ -1429,6 +1440,7 @@ export default function App() {
     ? PROJECTS.find((project) => project.slug && `${PROJECT_ROUTE_PREFIX}${project.slug}` === detailRoute)
     : null
   const activeResume = detailRoute === 'resume'
+  const activeWriteup = detailRoute === BUG_WRITEUP_PATH
 
   useEffect(() => {
     setMounted(true)
@@ -1447,7 +1459,13 @@ export default function App() {
   }, [menuOpen])
 
   useEffect(() => {
-    const onRouteChange = () => setDetailRoute(getDetailRoute())
+    const onRouteChange = () => {
+      const route = getDetailRoute()
+      // Links shared before pages had real addresses look like /portfolio/#/projects/<slug>.
+      if (route && window.location.hash.startsWith('#/')) window.history.replaceState(null, '', routeHref(route))
+      setDetailRoute(route)
+    }
+    onRouteChange()
     window.addEventListener('hashchange', onRouteChange)
     window.addEventListener('popstate', onRouteChange)
     return () => {
@@ -1456,21 +1474,17 @@ export default function App() {
     }
   }, [])
 
-  // iOS Safari sometimes swallows hashchange for hashes containing '/' with no matching element.
-  // Calling setDetailRoute directly in onClick avoids depending on hashchange firing at all.
   const handleDetailNav = useCallback((href) => (e) => {
+    if (!isPlainClick(e)) return
     e.preventDefault()
-    const route = href.startsWith('#/') ? href.slice(2) : null
-    if (route) {
-      window.history.pushState(null, '', href)
-      setDetailRoute(route)
-    }
+    window.history.pushState(null, '', href)
+    setDetailRoute(getDetailRoute())
   }, [])
 
   useEffect(() => {
-    if (!activeExperienceDetail && !activeProjectDetail && !activeResume) return
+    if (!activeExperienceDetail && !activeProjectDetail && !activeResume && !activeWriteup) return
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [activeExperienceDetail, activeProjectDetail, activeResume])
+  }, [activeExperienceDetail, activeProjectDetail, activeResume, activeWriteup])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -1480,7 +1494,11 @@ export default function App() {
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [])
 
-  const onDetailPage = Boolean(activeExperienceDetail || activeProjectDetail || activeResume)
+  const onDetailPage = Boolean(activeExperienceDetail || activeProjectDetail || activeResume || activeWriteup)
+  useEffect(() => {
+    document.title = metaForRoute(onDetailPage ? detailRoute : '').title
+  }, [detailRoute, onDetailPage])
+
   const wasOnDetailPage = useRef(onDetailPage)
   useEffect(() => {
     const returning = wasOnDetailPage.current && !onDetailPage
@@ -1565,7 +1583,18 @@ export default function App() {
               pdfUrl={RESUME_URL}
               linkedinUrl={LINKEDIN_URL}
               emailUrl={EMAIL_URL}
-              onBack={(e) => { e.preventDefault(); returnToPortfolio(window.location.pathname) }}
+              onBack={internalNav(BASE)}
+            />
+          </motion.div>
+        ) : activeWriteup ? (
+          <motion.div key="bug-writeup" {...pageTransition} style={{ minHeight: '100vh' }}>
+            <BugWriteupPage
+              backHref={routeHref('projects/5g-network-slicing')}
+              onBack={internalNav(routeHref('projects/5g-network-slicing'))}
+              homeHref={BASE}
+              onHome={internalNav(BASE)}
+              resumeHref={RESUME_PAGE_HREF}
+              onResume={internalNav(RESUME_PAGE_HREF)}
             />
           </motion.div>
         ) : (
@@ -1716,6 +1745,17 @@ export default function App() {
                     Ottawa, ON
                   </motion.p>
                   <motion.p
+                    className={styles.heroProof}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.24 }}
+                  >
+                    Found and submitted a fix for a bug in free5GC, an open-source 5G core.{' '}
+                    <a href={BUG_WRITEUP_HREF} onClick={handleDetailNav(BUG_WRITEUP_HREF)}>
+                      Read how →
+                    </a>
+                  </motion.p>
+                  <motion.p
                     className={styles.heroBody}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -1771,9 +1811,10 @@ export default function App() {
             <div className={styles.aboutStatsRow}>
               <div className={styles.aboutPortraitFrame}>
                 <img
-                  src={`${BASE}images/about-face.png`}
+                  src={`${BASE}images/about-face.webp`}
                   alt="Portrait of Abdul Rehman Baseem"
                   className={styles.aboutPortrait}
+                  loading="lazy"
                 />
               </div>
               <div className={styles.aboutRightCol}>
@@ -1840,7 +1881,7 @@ export default function App() {
                         </ul>
                       ) : null}
                       {hasExperienceDetails(job) ? (
-                        <a href={`#/${EXPERIENCE_ROUTE_PREFIX}${job.slug}`} className={styles.caseStudyLink} onClick={handleDetailNav(`#/${EXPERIENCE_ROUTE_PREFIX}${job.slug}`)}>
+                        <a href={routeHref(`${EXPERIENCE_ROUTE_PREFIX}${job.slug}`)} className={styles.caseStudyLink} onClick={handleDetailNav(routeHref(`${EXPERIENCE_ROUTE_PREFIX}${job.slug}`))}>
                           Read more →
                         </a>
                       ) : null}
@@ -1903,7 +1944,7 @@ export default function App() {
                           </a>
                         ) : null}
                         {project.slug ? (
-                          <a href={`#/${PROJECT_ROUTE_PREFIX}${project.slug}`} onClick={handleDetailNav(`#/${PROJECT_ROUTE_PREFIX}${project.slug}`)}>
+                          <a href={routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)} onClick={handleDetailNav(routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`))}>
                             Case study →
                           </a>
                         ) : null}

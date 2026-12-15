@@ -60,7 +60,7 @@ Change `base` to match your repository name. For user/organization pages (`usern
 Place your profile/hero image at:
 
 ```
-public/images/profile-hero.jpg
+public/images/profile-hero.webp
 ```
 
 Replace the existing file. The image is used as the Hero section background.
