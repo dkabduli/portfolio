@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { LazyMotion, domAnimation, motion, AnimatePresence, useReducedMotion, useScroll, useSpring, useInView, useMotionValue, useTransform, animate } from 'framer-motion'
 import { contactMethods } from './data/contact'
 import styles from './App.module.css'
@@ -8,13 +8,16 @@ import SkillsToolbox from './components/SkillsToolbox'
 import ResumePage from './components/ResumePage'
 import GithubActivity from './components/GithubActivity'
 import BugWriteupPage from './components/BugWriteupPage'
-import { BUG_WRITEUP_PATH, metaForRoute } from './data/pageMeta'
+import { BUG_WRITEUP_PATH, SLICE_DEMO_PATH, metaForRoute } from './data/pageMeta'
 import { getDetailRoute, isPlainClick, routeHref } from './routes'
+
+const SliceFloodPage = lazy(() => import('./components/SliceFloodPage'))
 
 const BASE = import.meta.env.BASE_URL || '/'
 const RESUME_URL = `${BASE}resume/Resume.pdf`
 const RESUME_PAGE_HREF = routeHref('resume')
 const BUG_WRITEUP_HREF = routeHref(BUG_WRITEUP_PATH)
+const SLICE_DEMO_HREF = routeHref(SLICE_DEMO_PATH)
 const LINKEDIN_URL = contactMethods.find((item) => item.id === 'linkedin')?.href || 'https://linkedin.com'
 const EMAIL_URL = contactMethods.find((item) => item.id === 'email')?.href || 'mailto:'
 const EXPERIENCE_ROUTE_PREFIX = 'experience/'
@@ -485,6 +488,7 @@ const PROJECTS = [
     imagePosition: 'center center',
     github: null,
     external: null,
+    tryHref: SLICE_DEMO_HREF,
     detailMeta: ['NET 4901 Capstone · Carleton University', 'Team of 5 · Supervisor: Prof. Ashraf Matrawy', '2026–27 · in progress'],
     overviewTitle: 'What it is',
     flowTitle: 'How isolation is enforced',
@@ -1286,8 +1290,13 @@ function ProjectDetailPage({ project }) {
               ))}
             </div>
 
-            {project.external || project.github || project.resourceLinks?.length ? (
+            {project.tryHref || project.external || project.github || project.resourceLinks?.length ? (
               <div className={styles.projectDetailLinks}>
+                {project.tryHref ? (
+                  <a href={project.tryHref} className={styles.primaryButton} onClick={internalNav(project.tryHref)}>
+                    Try the demo
+                  </a>
+                ) : null}
                 {project.external ? (
                   <a href={project.external} className={styles.primaryButton} target="_blank" rel="noreferrer">
                     {project.externalLabel || 'Live demo'}
@@ -1480,6 +1489,7 @@ export default function App() {
     : null
   const activeResume = detailRoute === 'resume'
   const activeWriteup = detailRoute === BUG_WRITEUP_PATH
+  const activeSliceDemo = detailRoute === SLICE_DEMO_PATH
 
   useEffect(() => {
     setMounted(true)
@@ -1533,7 +1543,7 @@ export default function App() {
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [])
 
-  const onDetailPage = Boolean(activeExperienceDetail || activeProjectDetail || activeResume || activeWriteup)
+  const onDetailPage = Boolean(activeExperienceDetail || activeProjectDetail || activeResume || activeWriteup || activeSliceDemo)
   useEffect(() => {
     document.title = metaForRoute(onDetailPage ? detailRoute : '').title
   }, [detailRoute, onDetailPage])
@@ -1635,6 +1645,19 @@ export default function App() {
               resumeHref={RESUME_PAGE_HREF}
               onResume={internalNav(RESUME_PAGE_HREF)}
             />
+          </motion.div>
+        ) : activeSliceDemo ? (
+          <motion.div key="slice-demo" {...pageTransition} style={{ minHeight: '100vh' }}>
+            <Suspense fallback={null}>
+              <SliceFloodPage
+                projectHref={routeHref('projects/5g-network-slicing')}
+                onProject={internalNav(routeHref('projects/5g-network-slicing'))}
+                homeHref={BASE}
+                onHome={internalNav(BASE)}
+                resumeHref={RESUME_PAGE_HREF}
+                onResume={internalNav(RESUME_PAGE_HREF)}
+              />
+            </Suspense>
           </motion.div>
         ) : (
           <motion.div key="main" {...pageTransition}>
@@ -1989,6 +2012,11 @@ export default function App() {
                         {project.external ? (
                           <a href={project.external} target="_blank" rel="noreferrer">
                             {project.externalLabel || 'Live demo'}
+                          </a>
+                        ) : null}
+                        {project.tryHref ? (
+                          <a href={project.tryHref} onClick={handleDetailNav(project.tryHref)}>
+                            Try the demo
                           </a>
                         ) : null}
                         {project.demo ? (

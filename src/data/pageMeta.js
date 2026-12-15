@@ -4,6 +4,7 @@
 
 export const SITE_URL = 'https://dkabduli.github.io/portfolio/'
 export const BUG_WRITEUP_PATH = 'writeups/free5gc-5qi-bug'
+export const SLICE_DEMO_PATH = 'demos/5g-slice-flood'
 
 const SUFFIX = ' | Abdul Rehman Baseem'
 
@@ -24,6 +25,14 @@ export const PAGES = [
     description:
       'One changed number took down a 5G session. Nine values were missing from a list in free5GC, an open-source 5G core. What broke, how it was traced, and the fix.',
     card: { heading: 'How we found a bug in free5GC', label: 'Write-up', text: 'One changed number took down a 5G session. What broke, how it was traced, and the fix.', image: 'capstone-3d-map.webp' },
+  },
+  {
+    path: SLICE_DEMO_PATH,
+    og: '5g-slice-flood',
+    title: `Flood the 5G slice${SUFFIX}`,
+    description:
+      'An interactive demo built from real measurements. Flood a shared 5G link, change how it queues traffic, and watch safety pings drop from 54.6 ms to 0.52 ms.',
+    card: { heading: 'Flood the 5G slice', label: 'Interactive demo', text: 'Flood a shared link, change the queue, and watch real safety pings go from 54.6 ms to 0.52 ms.', image: 'slice-flood-chart.webp', contain: true },
   },
   {
     path: 'projects/5g-network-slicing',
