@@ -3987,6 +3987,13 @@
   background: var(--ink);
 }
 
+/* Four boxes sit two by two, so the last row is never left part empty. */
+@media (min-width: 821px) {
+  .projectBrief:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .projectBrief > div {
   padding: 20px;
   background: var(--surface);

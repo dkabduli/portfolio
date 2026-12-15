@@ -178,6 +178,7 @@ const PROJECTS = [
     brief: [
       { label: 'Problem', text: 'A cane finds what it touches. It gives no warning of a low branch, a construction zone or a broken sidewalk further ahead.' },
       { label: 'What we built', text: 'A phone app that photographs the street every 0.8 s, has Gemini pick out the hazards, and speaks only the ones worth hearing. A map built from about 1,500 City of Ottawa 311 reports adds known damage nearby.' },
+      { label: 'My part', text: 'I built the camera capture, the Gemini and ElevenLabs backend, voice commands, French mode and the Vercel deployment.' },
       { label: 'Result', text: 'A live app that analyses a snapshot in a median 2.0 s, backed by 277 automated tests.' },
     ],
     tags: ['Gemini', 'ElevenLabs', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL'],
