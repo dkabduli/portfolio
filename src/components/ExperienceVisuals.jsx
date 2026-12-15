@@ -73,7 +73,7 @@ function Story({ title, text, children, flip }) {
 function LanVisuals() {
   return (
     <>
-      <Figure caption="My desk during the switch upgrades. Screens, whiteboard and labels are blurred.">
+      <Figure caption="My desk during the switch upgrades. Private details are removed or blurred.">
         <Photo name="lan-switch-upgrade.webp" width="1024" height="768" className={styles.wide} alt="A cubicle filled with boxed network switches, with a switch on top of the stack beside two monitors" />
       </Figure>
       <Facts items={[['50+', 'switches upgraded'], ['10+', 'sites documented'], ['~40%', 'faster calls during incidents']]} />
