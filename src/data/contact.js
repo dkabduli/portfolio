@@ -10,8 +10,8 @@ export const contactMethods = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    value: 'abdulrehmanbaseem',
-    href: 'https://linkedin.com/in/abdulrehmanbaseem',
+    value: 'arbaseem',
+    href: 'https://linkedin.com/in/arbaseem',
     external: true,
     icon: '💼',
   },
