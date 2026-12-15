@@ -8,6 +8,8 @@ import SkillsToolbox from './components/SkillsToolbox'
 import ResumePage from './components/ResumePage'
 import GithubActivity from './components/GithubActivity'
 import BugWriteupPage from './components/BugWriteupPage'
+import ExperienceVisuals, { ExperienceDetails } from './components/ExperienceVisuals'
+import { EXPERIENCE_DETAILS } from './data/experienceDetails'
 import { BUG_WRITEUP_PATH, SLICE_DEMO_PATH, metaForRoute } from './data/pageMeta'
 import { getDetailRoute, isPlainClick, routeHref } from './routes'
 
@@ -74,73 +76,12 @@ const EXPERIENCE = [
     title: 'Founding Software Developer',
     company: '4Ummah',
     logo: `${BASE}images/4ummah-symbol.webp`,
-    image: `${BASE}images/4ummah-home.webp`,
-    imageAlt: '4Ummah homepage: "Digital home of the Muslim ecosystem", with a wall of listed app icons',
-    imageNatural: true,
     link: { label: 'Visit 4ummah.co', href: 'https://4ummah.co' },
     highlights: [
       'Built the organisation side **end to end**, from registration and admin review to job postings, on **Next.js** and **Supabase**.',
       'Pulled real listings in automatically: job postings from company **applicant tracking systems** and apps from the **App Store**.',
       'Built the **events** browse and the experience filter for **jobs**, with **100+ commits** shipped through code review on a team of **5**.',
     ],
-    timelineBullets: [
-      'Built the organisation experience end to end on **Next.js 16**, **React 19** and **Supabase**: registration with a guidelines agreement, an admin review queue, takedown and reinstatement, a reapply path for declined organisations, and organisation-level job publishing.',
-      'Completed the account lifecycle with **password recovery**, **email confirmation** and route **middleware**, and fixed public company pages that returned a **500 error** to signed-out visitors.',
-      'Built importers that pull job postings from company **applicant tracking systems** and fill product listings and screenshots from the **App Store**, with checks that refuse redirects onto private hosts.',
-      'Added the search foundations a directory depends on: **structured data** for jobs, products, events and companies, plus a **sitemap** and **robots** rules behind an indexing switch.',
-      'Audited session, route and **Postgres Row Level Security** boundaries and revoked access nobody needed.',
-      'Turned events into a browse **filtered in the database** and grouped by how soon things are, with cards that show each event in the **viewer\'s local time**, and kept cancelled events out of the sitemap.',
-      'Added **experience-level filtering** to the jobs directory, a clearer status card on the organisation dashboard, and website and **LinkedIn** checks on organisation registration.',
-      'Led an earlier redesign of the home, events and organisation pages, and added admin tools for featuring listings.',
-    ],
-    roleContext:
-      '4Ummah is building digital infrastructure for the global Muslim community, starting with a searchable directory of Muslim-built products, jobs and events, now live at **4ummah.co**. Joined the core team as a software developer in the main **Next.js** and **Supabase** monorepo, shipping **100+ commits** alongside **4 other developers**. Work is planned in **Jira** sprints and every change goes through a pull request reviewed by the lead developer. The project keeps strict rules: authorization is enforced in **Postgres Row Level Security** and column grants, applied migrations are never edited, and all database access runs through a single services layer.',
-    detailDepth: [
-      {
-        title: 'The organisation side, end to end',
-        text: 'Organisations are how companies get onto 4Ummah, so this flow had to work from the first form to a published job. Built the whole path in one feature branch, then hardened it through review.',
-        bullets: [
-          'Registration that asks who is registering and requires agreement to the community guidelines.',
-          'A tabbed **admin review queue**, plus takedown and reinstatement for verified organisations. A takedown also takes their jobs down.',
-          'A reapply path for declined organisations, so a rejection is not a dead end.',
-          'Organisation-level **job publishing**, company profile fields, and a public company page.',
-        ],
-      },
-      {
-        title: 'Bringing in real listings',
-        text: 'A directory is only useful once it has real content. Built importers so listings come from the source instead of being typed in by hand.',
-        bullets: [
-          'Job postings pulled from company **applicant tracking systems**, matched to verified organisations by slug, with only published roles shown.',
-          'Product listings, logos and screenshots filled from the **App Store**, querying the right storefront for each app.',
-          'Fetching that refuses a redirect onto a private host before following it, so the importer cannot be pointed at internal services.',
-        ],
-      },
-      {
-        title: 'Events and jobs people can browse',
-        text: 'Once listings were in, people needed to find the right one. Built the browsing side of events and tightened how jobs are filtered.',
-        bullets: [
-          'Events filtered in the **database** instead of the browser, and grouped by how soon they happen.',
-          'Event cards that show the time in the **viewer\'s own time zone**, including for repeating events.',
-          'A venue picker on the event form, with a way to request a venue that is not listed yet.',
-          'Jobs filtered by **experience level**. Roles with no listed level stay visible until someone filters by level.',
-        ],
-      },
-      {
-        title: 'Search visibility',
-        text: 'The site is server-rendered because most visitors will arrive from search. Added the pieces that let search engines understand it.',
-        bullets: [
-          '**Structured data** for jobs, products, events and companies.',
-          'A **sitemap** and **robots** rules behind an indexing switch, keeping suspended organisations out of the sitemap.',
-          'Listing ids accepted as permalinks and redirected to their readable slug.',
-        ],
-      },
-      {
-        title: 'Security boundaries',
-        text: 'Audited the session, route and **Row Level Security** boundaries and revoked grants nobody needed. Data changes ship as forward-only **migrations**, with database types regenerated against the CI-pinned Supabase CLI.',
-      },
-    ],
-    sidebarNote:
-      'Startup team: Jira sprints, pull request review, and Postgres Row Level Security as the security boundary.',
   },
   {
     slug: 'infrastructure-dev-intern',
@@ -149,94 +90,11 @@ const EXPERIENCE = [
     title: 'Infrastructure Dev Intern',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    image: `${BASE}images/ai-intro01.webp`,
-    imageAlt: 'Infrastructure development and automation',
-    imageContain: false,
     highlights: [
       'Shipped a **production** intake platform replacing a legacy Excel process — **Next.js**, **PostgreSQL**, **Entra SSO**.',
       'Automated ticket intake across **10+ service areas** with **n8n** and a tested **Python** mailbox-to-**Taiga** service.',
       '**Zero-data-loss** migration of n8n and DocuSeal, cutting recovery time from **20–30 min** to **under 10**.',
     ],
-    timelineBullets: [
-      'Replaced a legacy **Excel**-based Commercial Wireless Services intake process by designing and shipping a production full-stack tracking system — **Next.js 15**, **React 19**, **Prisma**, **PostgreSQL 16**, **Docker** — with an **eight-status request lifecycle**, role-based access across **4 global and 5 request-level roles**, **Microsoft Entra SAML SSO**, and full-text search across every request field.',
-      'Eliminated manual shared-mailbox triage by building a scheduled **Python** service that reads **Microsoft 365** mail via **Microsoft Graph**, deduplicates processed messages, auto-creates and routes **Taiga** tickets, and posts **Teams** notifications — hardened by **25 automated tests** and a safe-by-default dry-run mode before production rollout.',
-      'Reduced ticket intake overhead across **10+ infrastructure service areas** by designing and deploying an **n8n** automated routing workflow that eliminated duplicate creation and centralized unassigned work into a shared queue—validated against **25+ production-ready NetOps tickets** under SSC change-control approval.',
-      'Achieved zero-data-loss platform migration of **n8n** (**7 active workflows**) and **DocuSeal** from **dev01** to **app01**—verified across **120 templates**, **251 completed documents**, and **494 storage objects** via database dump/restore, blob sync, and row-count parity checks—cutting deployment recovery time from **20–30 min** to **under 10 min**.',
-      'Led the next production release of the platform as the **GC WiFi Deployment** app: a **bilingual English/French** experience with SLA-aware work queues, encrypted client links, floor-by-floor coverage intake, packaged exports with **checksums**, and an accessibility pass covering keyboard, focus and **dark mode**.',
-      'Built **Work Load Management** reporting that normalizes large **Clarity** exports in **Python**, runs on **Ansible Automation Platform**, and publishes **Power BI**-ready datasets to **SharePoint** through **Microsoft Graph**, with **SHA-256** read-back checks confirming every upload.',
-      'Unblocked production releases by tracing failures across **Podman** containers, **Prisma** migrations and **PostgreSQL** readiness, then wrote tagged-release deployment and rollback runbooks for Dev and Production.',
-    ],
-    roleContext:
-      'Operated inside SSC platform engineering under federal change-control constraints—every deployment touched production-facing services requiring documented testing, approval workflows, and service-owner sign-off before going live. Scope spanned full-stack application delivery (**Next.js**, **Prisma**, **PostgreSQL**), mailbox automation (**Python**, **Microsoft Graph**, **Taiga**), reporting pipelines (**Clarity**, **SharePoint**, **Power BI**), and platform work across **n8n**, **DocuSeal**, **Ansible AAP**, **GitLab CI**, and **HashiCorp Vault** alongside internal ITSM and ticketing systems. Work involved **Docker**-based container deployments, **Microsoft Entra SAML SSO** integration, and multi-hop **SSH** jump configurations across SSC network boundaries—all reviewed against the security baseline prior to production rollout.',
-    detailDepth: [
-      {
-        title: 'CWS Intake App — production intake platform',
-        text: 'A full-stack replacement for the legacy **Excel**-based Commercial Wireless Services intake process, built with **Next.js 15**, **React 19**, **Prisma**, **PostgreSQL 16**, **Docker**, and **Zod** — **22 API route files**, **10 Prisma models**, **17 enums**, and **16 database migrations** — now in production use, converting unstructured spreadsheet workflows into a searchable, filterable, role-aware request tracking system.',
-        bullets: [
-          'Structured request lifecycle across **8 statuses** — **draft → submitted → in review → awaiting client → procurement → implementation → complete/cancelled** — the foundation for operational dashboards, audit history, and standardized service-delivery tracking.',
-          'Protected client collaboration links with token/password access, expiry handling, encrypted invite secrets, email delivery, save-progress support, and a send-back-to-SSC workflow — validated by **48 automated test cases** across unit and E2E coverage.',
-          'Role-based access engineered for **4 global user roles** and **5 request membership roles** — separating **Admin**, **SSC**, **Client**, and **GC WiFi** permissions across internal routes, APIs, and protected external links, with unauthorized protected-link edits rejected again at the API layer.',
-          'Multi-building and campus request support backed by dedicated **CwsBuilding**, **CoverageArea**, and **CablingAssessment** models — one intake record manages multiple buildings with per-building coverage areas, cabling assessments, access details, support data, and file attachments.',
-          '**Microsoft Entra SAML SSO** alongside environment-driven local authentication: signed HTTP-only sessions, logout handling, protected routes, and configurable dev/prod auth behavior.',
-          'Audit tracking across **5 audit categories** and **8 audit sources** — field-level change history, actor tracking, review acknowledgements, and protected-link activity for request ownership and operational accountability.',
-          '**PostgreSQL** full-text search and trigram indexes across request text, departments, civic addresses, contacts, floors, notes, and site details — fast dashboard filtering and request lookup.',
-          'Release hardening through **5 quality gates**: **TypeScript** typecheck, production build, **Vitest** unit tests, **Playwright** E2E tests, and local smoke testing through `/api/health` — plus deployment docs covering the **Docker** pre-production flow, certificate handling, and regression matrices.',
-        ],
-      },
-      {
-        title: 'GC WiFi Deployment Platform: the next release',
-        text: 'After the first launch, the intake app grew into the **GC WiFi Deployment** platform used to intake, review and track enterprise Wi-Fi deployments. Led the enhancement and production release, turning client and stakeholder feedback into scoped changes without breaking existing workflows.',
-        bullets: [
-          '**Bilingual English/French** experience across dashboards, forms, audit history, client links and settings, with translation audits so French labels never truncate or overlap.',
-          'Clear ownership with primary assignees, due dates and **SLA** visibility, plus queues for my work, unassigned, upcoming and overdue requests and stale-request indicators.',
-          'Rebuilt dashboard search and filtering with responsive layouts, pagination and filters saved in the URL.',
-          'Secure client links with **encryption**, passwords, expiry, link replacement and delivery history.',
-          'Floor-by-floor coverage intake for EWS and hybrid buildings (floor plans, photos, room, wall and ceiling details, concurrent users), moved from dense tables into focused dialogs.',
-          'Exports that package request data, floor plans, photos and documents with an attachment manifest, file metadata and **checksums**.',
-          'A **Report a problem** flow with screenshots, readable reference IDs and email notifications, and Government of Canada styled email templates.',
-          'Accessibility work: a guided onboarding tour with reduced-motion support, account-saved **light/dark mode** rendered on the server, and consistent modal behaviour (Escape to close, focus handling, scroll lock).',
-          'Checked in a real browser at every step, backed by unit tests, type checks, production builds and **Playwright** smoke tests.',
-        ],
-      },
-      {
-        title: 'Work Load Management reporting',
-        text: 'Built the data path from **Clarity** project records to **Power BI**, so workload reporting runs on validated data instead of hand-copied spreadsheets.',
-        bullets: [
-          '**Python** normalization and validation for Clarity CSV exports with thousands of rows: duplicates, blank values, stable keys and long text fields.',
-          'Parent and child records extracted separately so project, partner and related data keep their lineage in reports.',
-          'Extracts checked field by field against the Clarity UI before being offered as report sources.',
-          'Runs on **Ansible Automation Platform** and publishes to **SharePoint** through **Microsoft Graph**, with **SHA-256** checksums and read-back checks confirming each upload.',
-          'Status reports that keep validated extraction, file delivery, scheduling and report refresh separate, so nothing is called done before it is proven.',
-          'Mapped the API permissions and endpoints still missing before full automation, and wrote a phased plan for read-only ingestion, scheduled refresh and rollback.',
-        ],
-      },
-      {
-        title: 'Production releases and recovery',
-        text: 'Resolved production deployment failures involving **Podman** container conflicts, stale migration containers, network aliases, **PostgreSQL** readiness, **Prisma** connectivity and environment drift. Turned the fixes into repeatable Dev and Production runbooks: exact release tags, commit checks, migration status, container health and rollback steps. Credentials, tokens and generated exports stay out of repositories and logs.',
-      },
-      {
-        title: 'Mailbox-to-Taiga integration',
-        text: 'A scheduled **Python** automation service — **10 source modules**, **7 test files** — that reads a **Microsoft 365** shared mailbox through **Microsoft Graph**, parses incoming requests, deduplicates processed mail, and creates **Taiga** issues or user stories — replacing manual mailbox triage with auditable automation.',
-        bullets: [
-          'Safe-by-default **dry-run mode** logs intended Taiga payloads without creating tickets or marking mail processed — controlled validation before anything went live.',
-          'Duplicate prevention keyed on both **Graph message IDs** and internet message IDs — validated by automated duplicate-detection tests, so repeated mailbox scans never create duplicate tickets.',
-          'Configurable routing: single-domain matches assigned directly to owners, ambiguous or unmatched work routed to a shared bin user — with **Taiga** project membership validated before live creation, so tickets are never created unassigned when configured users are missing.',
-          '**Teams** notifications for newly created tickets plus daily reminders for open bin-assigned work — unassigned requests don\'t sit unnoticed.',
-          'Least-privileged **Microsoft Graph** client using **Mail.Read** scope for mailbox reads, attachment discovery, retry handling, and optional mark-as-read behavior.',
-          '**25 automated Python tests** covering parsing, routing, assignment, duplicate prevention, persistence, Taiga assignment resolution, and **Teams** webhook behavior — plus deployment docs for **Linux VM** setup, **cron** installation, dry-run validation, and first-live-ticket testing.',
-        ],
-      },
-      {
-        title: 'n8n on app01',
-        text: '**n8n** runs internal workflow automation on SSC container standards. Moving off **dev01** meant rebuilding the **Docker**-based app stack on **app01**, restoring workflow DB state, and proving **HTTPS** through the production reverse-proxy chain—not lifting the old VM image.',
-      },
-      {
-        title: 'DocuSeal on app01',
-        text: '**DocuSeal** runs on a custom **SSC Docker** image with a **PostgreSQL** backend. Cutover required rebuilding the image on **app01**, performing a database dump/restore, syncing blob storage, and running row-count parity checks across **120 templates**, **117 submissions**, **251 completed documents**, and **494 storage objects** before the DNS flip — every count verified before go-live, not assumed.',
-      },
-    ],
-    sidebarNote:
-      'Federal infrastructure context: pre-production rigor, change control, and coordination with platform owners before production rollout.',
   },
   {
     slug: 'netdevops-intern',
@@ -245,49 +103,11 @@ const EXPERIENCE = [
     title: 'NetDevOps Intern',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    image: `${BASE}images/aap-logo.webp`,
-    imageAlt: 'Ansible Automation Platform logo',
-    imageContain: true,
     highlights: [
       'Cut certificate provisioning from **20–30 min** to **under 2** with a reusable **Ansible** role.',
       'Cut incident detection from **hours to minutes** by gating **GitLab CI/CD** on **Zabbix** health checks.',
       'Automated health polling for **75+ devices**; a **REST API** audit found **132** inactive GitLab accounts.',
     ],
-    timelineBullets: [
-      'Reduced platform licensing costs by identifying **132 inactive accounts** across the full organizational **GitLab** instance—delivering a prioritized deactivation plan to platform admins—by engineering a **REST API** audit script that systematically covered the complete account scope.',
-      'Improved network health coverage across **75+ devices** by building **Ansible** playbooks that automated continuous polling and alert triggering, replacing manual checks that previously left off-hours anomalies undetected.',
-      'Cut **SSL/TLS certificate provisioning from 20–30 minutes to under 2 minutes** per request by building a reusable **Ansible** role that automates CSR generation, private key handling, and **OpenSSL** configuration for **Azure**-compatible SSC environments.',
-      'Cut incident detection lag **from hours to minutes** across **dev, staging, and prod** by integrating **Zabbix** real-time monitoring into **GitLab CI/CD** pipeline gates—ensuring degraded device health blocked deployments before advancing to the next environment tier.',
-      'Improved automation reliability by refactoring **20+ Ansible playbooks** and automating **15 network monitoring jobs**—eliminating **30%** of redundant execution steps—through a structured audit of the production playbook library consumed daily by SSC network operations.',
-    ],
-    roleContext:
-      "Embedded in SSC's NetDevOps practice alongside senior engineers who owned the **Ansible Automation Platform** and live monitoring stack. Scope covered improving a production playbook library (**20+ playbooks**, **75+ polled devices**), integrating **Zabbix** into **CI/CD** pipeline gates, and replacing a manual **OpenSSL** certificate workflow with a reusable **Ansible** role—not one-off fixes, but changes the ops team depended on daily. Automation work applied **Python** scripting, **REST API** integration, and **GitLab CI** pipeline configuration; all changes were version-controlled and peer-reviewed before pipeline deployment. The **GitLab API** audit required designing a programmatic approach to traverse the full organizational account scope and coordinate deactivation timing with platform admins to avoid disrupting active teams.",
-    detailDepth: [
-      {
-        title: 'Zabbix + CI/CD pipeline integration',
-        text: 'Zabbix had been running as a standalone monitoring tool—alerts existed but nothing acted on them in the pipeline. Wired **Zabbix** health checks into **GitLab CI** gates across **dev, staging, and prod** so a degraded device could block a deployment before it reached the next tier. The integration required mapping Zabbix host groups to pipeline environment variables so the same job template worked across tiers without hardcoded thresholds.',
-      },
-      {
-        title: 'SWLINUXPatching / Azure CSR automation',
-        text: 'Replaced a manual **OpenSSL** certificate workflow with **Ansible** automation across **5 roles** — playbooks, templates, role defaults, and an **OpenSSL Jinja2** template that generate **Azure**/TLS Protect–compatible CSR and private-key artifacts — then extended the same role structure into Linux patching validation.',
-        bullets: [
-          'Certificate request prep dropped from a **20–30 minute** manual OpenSSL process to a repeatable role-driven run generating the standardized OpenSSL config, private key, and CSR in the expected **TLS Protect/Azure** format.',
-          'Validation workflows for **14 documented Linux servers** across **Barrie EC63** and **Borden EC04** environments — health checks spanning primary, secondary, backup, jump, and lab infrastructure groups.',
-          'Documented separate login models for **12 netops-managed servers** and **2 personal BOKS-access servers**, plus manual restart requirements — repeatable post-maintenance validation during patching windows.',
-          'Structured inventory, host variables, and role-specific tasks so patching checks can be rerun and adapted across multiple SSC server environments.',
-        ],
-      },
-      {
-        title: 'Multi-hop Ansible to GitLab',
-        text: '**SWLINUX** certificate output cannot reach **git02** directly from a single network hop. Playbooks chain **devHost** as a jump host through the inventory into **Azure GitLab** using **SSH proxy** settings — so the same Ansible role run publishes CSRs and keys to the correct project namespace for production-style rollout without manual file transfer.',
-      },
-      {
-        title: 'Ansible Forms assessment',
-        text: 'Assessed **Ansible Forms** as a self-service front end for approved cross-team automation. Mapped which requests could safely become parameterized job templates—read-only health checks first, then constrained operational changes—documented inventory and credential scope boundaries, and delivered a phased rollout plan that senior engineers approved before any change reached the production **Ansible AAP** environment.',
-      },
-    ],
-    sidebarNote:
-      "Worked inside SSC's NetDevOps practice with **Ansible Automation Platform**, engineering leads, and ops teams who consumed reports and pipeline gates.",
   },
   {
     slug: 'lan-operations-technician',
@@ -296,30 +116,10 @@ const EXPERIENCE = [
     title: 'LAN Operations Technician',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    image: `${BASE}images/ssc-switch-upgrade.webp`,
-    imageAlt: 'Abdul Rehman Baseem upgrading switches in a network environment',
     highlights: [
       'Brought **50+ Juniper switches** into security baseline compliance with scripted firmware upgrades.',
       '**~40%** faster bridge-call resolution across **10+ NCR sites** with standardized topology docs.',
     ],
-    timelineBullets: [
-      'Brought **50+ Juniper EX-4300** switches into full **security baseline compliance** by scripting a **Linux**-based batch firmware upgrade that automated push and post-install version validation across multiple NCR sites—eliminating per-device manual upgrades and remediating **CVE**-flagged vulnerabilities during approved maintenance windows.',
-      'Reduced bridge call resolution time by **~40%** across **10+ NCR sites** by designing **Visio** topology diagrams—formally adopted by field technicians as the single source of truth—that centralized subnet tables, physical layouts, and device inventory previously scattered across inconsistently named file shares.',
-    ],
-    roleContext:
-      "Worked hands-on in SSC's National Capital Region LAN operations—coordinating with field technicians, the ops center, and security teams during live incidents. Interfaced with security on **vulnerability remediation** timelines (**CVE** tracking and baseline sign-off) and with operations planners on documentation standards. The firmware upgrade scope required scripting a repeatable **Linux** process across **50+ Juniper EX-4300** devices without disrupting live traffic, accounting for maintenance windows and rollback procedures. Topology documentation formally replaced per-site file shares with no consistent format, cutting the lookup overhead field technicians reported spending during incidents by roughly 40%.",
-    detailDepth: [
-      {
-        title: 'Centralized site documentation',
-        text: 'Configs, topology drawings, and switch inventory for **10+ NCR sites** had lived in separate, inconsistently named file shares. Built a single indexed reference per site—subnet tables, physical layout diagrams, and device lists in one place. Ops teams reported roughly **40%** less time spent hunting for answers during bridge calls.',
-      },
-      {
-        title: 'Firmware upgrade scripting',
-        text: 'Upgrading **50+ Juniper EX-4300** devices manually would have required a technician at each device across multiple NCR sites. Wrote **Linux shell scripts** to push firmware bundles, validate post-install versions, and log per-device status—enabling batch execution during approved maintenance windows and producing an audit trail for **security baseline sign-off** and **CVE** remediation documentation.',
-      },
-    ],
-    sidebarNote:
-      'NCR LAN operations: coordination with field technicians, ops planners, and security baseline expectations on government-managed switching.',
   },
 ]
 
@@ -943,7 +743,7 @@ function renderRichText(text) {
 }
 
 function hasExperienceDetails(job) {
-  return Boolean(job.roleContext || job.detailDepth?.length)
+  return Boolean(EXPERIENCE_DETAILS[job.slug])
 }
 
 const EXPERIENCE_LINKS = EXPERIENCE.filter(hasExperienceDetails).map((job) => ({
@@ -1169,85 +969,20 @@ function ExperienceDetailPage({ job }) {
       <main className={styles.detailMain}>
         <div className={styles.container}>
           <article className={styles.detailCard}>
-            <p className={styles.detailLabel}>Read more</p>
-            <h1 className={styles.detailTitle}>{job.title}</h1>
-            <div className={styles.detailMeta}>
-              <span>{job.company}</span>
-              <span>{job.period}</span>
-              {job.location ? <span>{job.location}</span> : null}
-            </div>
-
-            {job.link ? (
-              <div className={styles.projectDetailLinks}>
-                <a href={job.link.href} className={styles.primaryButton} target="_blank" rel="noreferrer">
-                  {job.link.label}
-                </a>
-              </div>
-            ) : null}
-
-            <p className={styles.detailLead}>
-              The timeline shows the headlines. This page has the full results, the constraints, and the team context.{' '}
-              <a href={`#experience-${job.slug}`} className={styles.detailLeadLink} onClick={(e) => { e.preventDefault(); returnToPortfolio(`#experience-${job.slug}`) }}>
-                Back to timeline →
-              </a>
-            </p>
-
-            <div className={styles.detailGrid}>
-              <div className={styles.detailContent}>
-                {job.timelineBullets?.length ? (
-                  <section className={styles.detailSection}>
-                    <h2 className={styles.detailSectionTitle}>Key results</h2>
-                    <ul className={styles.detailBullets}>
-                      {job.timelineBullets.map((bullet) => (
-                        <li key={bullet}>{renderRichText(bullet)}</li>
-                      ))}
-                    </ul>
-                  </section>
-                ) : null}
-
-                {job.roleContext ? (
-                  <section className={styles.detailSection}>
-                    <h2 className={styles.detailSectionTitle}>About this role</h2>
-                    <p className={styles.detailText}>{renderRichText(job.roleContext)}</p>
-                  </section>
-                ) : null}
-
-                {job.detailDepth?.length ? (
-                  <section className={styles.detailSection}>
-                    <h2 className={styles.detailSectionTitle}>Deeper look</h2>
-                    <div className={styles.detailOnlyStack}>
-                      {job.detailDepth.map((item) => (
-                        <article key={item.title} className={styles.detailOnlyCard}>
-                          <h3 className={styles.detailOnlyTitle}>{item.title}</h3>
-                          <p className={styles.detailText}>{renderRichText(item.text)}</p>
-                          {item.bullets?.length ? (
-                            <ul className={styles.detailBullets}>
-                              {item.bullets.map((bullet) => (
-                                <li key={bullet}>{renderRichText(bullet)}</li>
-                              ))}
-                            </ul>
-                          ) : null}
-                        </article>
-                      ))}
-                    </div>
-                  </section>
+            <ExperienceVisuals slug={job.slug}>
+              <h1 className={styles.detailTitle}>{job.title}</h1>
+              <div className={styles.detailMeta}>
+                <span>{job.company}</span>
+                <span>{job.period}</span>
+                {job.location ? <span>{job.location}</span> : null}
+                {job.link ? (
+                  <a href={job.link.href} className={styles.detailLeadLink} target="_blank" rel="noreferrer">
+                    {job.link.label}
+                  </a>
                 ) : null}
               </div>
-
-              <aside className={styles.detailSidebar}>
-                <div className={styles.detailImageCard}>
-                  <img
-                    src={job.image}
-                    alt={job.imageAlt}
-                    className={`${styles.detailImage} ${job.imageContain ? styles.detailImageContain : ''} ${job.imageNatural ? styles.detailImageNatural : ''}`}
-                  />
-                </div>
-                <div className={styles.detailSidebarCard}>
-                  <PlaceholderLogo src={job.logo} />
-                  <p className={styles.detailSidebarText}>{job.sidebarNote}</p>
-                </div>
-              </aside>
-            </div>
+            </ExperienceVisuals>
+            <ExperienceDetails items={EXPERIENCE_DETAILS[job.slug]} renderText={renderRichText} />
           </article>
         </div>
       </main>

@@ -89,7 +89,7 @@ export const PAGES = [
     og: 'infrastructure-dev-intern',
     title: `Infrastructure Dev Intern at Shared Services Canada${SUFFIX}`,
     description: 'Replaced a spreadsheet intake process with a production Next.js and PostgreSQL platform, and automated ticket intake across 10+ service areas.',
-    card: { heading: 'Infrastructure Dev Intern', label: 'Shared Services Canada', text: 'A production intake platform on Next.js and PostgreSQL, and ticket automation across 10+ service areas.', image: 'ai-intro01.webp' },
+    card: { heading: 'Infrastructure Dev Intern', label: 'Shared Services Canada', text: 'A production intake platform on Next.js and PostgreSQL, and ticket automation across 10+ service areas.', image: 'ssc-logo.webp', contain: true },
   },
   {
     path: 'experience/netdevops-intern',
@@ -103,7 +103,7 @@ export const PAGES = [
     og: 'lan-operations-technician',
     title: `LAN Operations Technician at Shared Services Canada${SUFFIX}`,
     description: 'Brought 50+ Juniper switches into security baseline compliance with scripted firmware upgrades.',
-    card: { heading: 'LAN Operations Technician', label: 'Shared Services Canada', text: '50+ Juniper switches brought into compliance with scripted firmware upgrades.', image: 'ssc-switch-upgrade.webp' },
+    card: { heading: 'LAN Operations Technician', label: 'Shared Services Canada', text: '50+ Juniper switches brought into compliance with scripted firmware upgrades.', image: 'lan-switch-upgrade.webp' },
   },
   {
     path: 'resume',
