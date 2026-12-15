@@ -3987,3 +3987,80 @@
     overflow-wrap: anywhere;
   }
 }
+
+.heroAvailability {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: var(--highlight);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.projectCard .projectOutcome {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.projectLinks {
+  flex-wrap: wrap;
+}
+
+/* Problem, build, result: the short read at the top of a project page. */
+.projectBrief {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin: 28px 0 0;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.projectBrief > div {
+  padding: 20px;
+  background: var(--surface);
+}
+
+.projectBrief > div:last-child {
+  background: var(--highlight);
+}
+
+.projectBrief dt {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.projectBrief dd {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .projectBrief {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep the carousel's next arrow on screen in narrow windows. */
+@media (max-width: 560px) {
+  .projectHintPointer {
+    display: none;
+  }
+
+  .projectHintTouch {
+    display: inline;
+  }
+}
+
+@media (max-width: 359px) {
+  .projectHint {
+    display: none;
+  }
+}

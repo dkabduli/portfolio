@@ -370,8 +370,13 @@ const PROJECTS = [
     name: 'VisionCompanion',
     slug: 'visioncompanion',
     year: '2026',
-    description:
-      'AI walking companion for blind and low-vision pedestrians. The phone\'s rear camera snapshots the street every 0.8 s, Gemini flags hazards — potholes, curbs, construction, traffic signals — and pre-recorded ElevenLabs voice clips announce them through open-ear headphones about 2 seconds after they appear. A hazard map built from ~1,500 open City of Ottawa 311 reports warns about damage reported ahead. Built at Hack the Hill III.',
+    blurb: 'An AI walking companion that speaks street hazards to blind and low-vision pedestrians. Built at Hack the Hill III.',
+    result: 'Warns about a hazard roughly 2 seconds after the camera sees it, in English or French.',
+    brief: [
+      { label: 'Problem', text: 'A cane finds what it touches. It gives no warning of a low branch, a construction zone or a broken sidewalk further ahead.' },
+      { label: 'What we built', text: 'A phone app that photographs the street every 0.8 s, has Gemini pick out the hazards, and speaks only the ones worth hearing. A map built from about 1,500 City of Ottawa 311 reports adds known damage nearby.' },
+      { label: 'Result', text: 'A live app that analyses a snapshot in a median 2.0 s, backed by 277 automated tests.' },
+    ],
     tags: ['Gemini', 'ElevenLabs', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL'],
     featured: true,
     image: `${BASE}images/visioncompanion-logo-card.webp`,
@@ -384,6 +389,7 @@ const PROJECTS = [
     github: 'https://github.com/dkabduli/VisionCompanion',
     external: 'https://visioncompanion.vercel.app',
     externalLabel: 'Live app',
+    demo: 'https://www.youtube.com/watch?v=HKM--zb6ZgE',
     detailMeta: ['AI accessibility PWA · Team Goobers', 'Hack the Hill III — Sept 2026', 'Vercel + Tiger Data'],
     overviewTitle: 'What it is',
     flowTitle: 'How a walk works',
@@ -466,8 +472,13 @@ const PROJECTS = [
     slug: '5g-network-slicing',
     year: '2026–27',
     status: 'Ongoing',
-    description:
-      'Capstone team project: three isolated 5G network slices (passenger broadband, ultra-low-latency station safety and operator management) sharing one physical backhaul, built with Free5GC, UERANSIM and Containerlab. The full 5G core now runs all three slices, each capped by the 5G core\'s own subscriber policy. With another slice flooding a 45 Mbit/s link, QoS on that link cut the safety slice\'s median latency from 56.8 ms to 0.52 ms, and isolation tests show no cross-slice reachability.',
+    blurb: 'Three isolated 5G slices for an O-Train station, sharing one physical link. Team capstone, in progress.',
+    result: 'Cut the safety slice\'s median latency under a flood from 56.8 ms to 0.52 ms.',
+    brief: [
+      { label: 'Problem', text: 'Passengers, safety systems and the operator can share one 5G network. If one group floods it, does safety traffic still get through?' },
+      { label: 'What we built', text: 'Three slices on a full Free5GC core, separated from the radio to the data network, with traffic queues on the shared link and tests that attack the separation.' },
+      { label: 'Result', text: 'With another slice flooding a 45 Mbit/s link, median safety latency fell from 56.8 ms to 0.52 ms compared with one shared queue. No slice could reach another.' },
+    ],
     tags: ['5G Core', 'Free5GC', 'Containerlab', 'FRR', 'Linux QoS', 'Python'],
     image: `${BASE}images/capstone-3d-map-card.webp`,
     fallback: `${BASE}images/capstone-network-overview.webp`,
@@ -561,8 +572,13 @@ const PROJECTS = [
     slug: 'shop-elsewhere-arnprior',
     year: '2026',
     status: 'Client project',
-    description:
-      'Freelance e-commerce site for a small Arnprior business selling native plants and organic sourdough. Customers browse the catalogue, reserve plants, book a pickup slot for baked goods and pay at pickup, while the owners run products, bake batches, inventory, orders and pickup slots from their own admin dashboard.',
+    blurb: 'An online shop for a small Arnprior business selling native plants and organic sourdough. Freelance client work.',
+    result: 'Launched with the owners\' first 21 products and an admin dashboard they run themselves.',
+    brief: [
+      { label: 'Problem', text: 'A two-person seasonal business needed online orders without online payments, customer accounts or fixed stock.' },
+      { label: 'What I built', text: 'A storefront with guest checkout, plant reservations and pickup slots, plus an admin dashboard for products, bake batches, inventory and orders.' },
+      { label: 'Result', text: 'Launched with the owners\' first 21 products. Customers order online and pay at pickup.' },
+    ],
     tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Resend', 'Vercel'],
     image: `${BASE}images/shop-elsewhere-home-card.webp`,
     fallback: `${BASE}images/shop-elsewhere-home.webp`,
@@ -626,8 +642,13 @@ const PROJECTS = [
     name: 'BlackBoxNet',
     slug: 'blackboxnet',
     year: '2026',
-    description:
-      'Full-stack network replay platform with 12 scripted multi-vendor outage labs across Cisco, Juniper, and Nokia. Step through T1→T5, investigate live topology, correlate root cause from semantic config diffs, and replay what changed before the failure — deployed with GitHub Actions CI on Render.',
+    blurb: 'A flight recorder for networks: replay an outage step by step and see which config change caused it.',
+    result: '12 replayable outages across Cisco, Juniper and Nokia, live in the browser.',
+    brief: [
+      { label: 'Problem', text: 'After an outage, engineers piece together what changed from scattered logs and configs.' },
+      { label: 'What I built', text: 'A full-stack platform that replays scripted outages, keeps config history in Git, and uses vendor-specific rules to link the failure to the change behind it.' },
+      { label: 'Result', text: '12 outage labs across Cisco, Juniper and Nokia, running in a public demo.' },
+    ],
     tags: ['FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker', 'Git'],
     image: `${BASE}images/blackboxnet-dashboard-card.webp`,
     fallback: `${BASE}images/blackboxnet-dashboard.webp`,
@@ -710,8 +731,13 @@ const PROJECTS = [
     name: 'RedLight Sentinel',
     slug: 'redlight-sentinel',
     year: '2026',
-    description:
-      'Team project: a red-light camera on a bare-metal Arduino Uno, where I designed the circuit and ran the serial testing. It runs a green, amber and red traffic cycle with a 7-segment countdown and a 16×2 LCD, and during red an ultrasonic sensor at the stop line catches cars that cross it, sounding a buzzer and logging the violation over serial. Written at the register level, with no Arduino library calls.',
+    blurb: 'A red-light camera on a bare-metal Arduino Uno. Team of two: I designed the circuit and ran the serial testing.',
+    result: 'Flags each car that runs the red once, and ignores cars waiting at the line.',
+    brief: [
+      { label: 'Problem', text: 'A traffic light has to keep exact time while also watching for cars, on a chip that runs one loop.' },
+      { label: 'What we built', text: 'A traffic light with a countdown, an LCD and an ultrasonic sensor at the stop line, written directly against the chip registers with interrupts for timing.' },
+      { label: 'Result', text: 'One car triggers one violation, and a car waiting at the line triggers none.' },
+    ],
     tags: ['C/C++', 'ATmega328P', 'Embedded', 'PlatformIO', 'Tinkercad'],
     image: `${BASE}images/redlight-circuit-card.webp`,
     fallback: `${BASE}images/redlight-circuit.webp`,
@@ -774,8 +800,13 @@ const PROJECTS = [
     name: 'IPv6 EIGRP Network',
     slug: 'ipv6-eigrp-network',
     year: '2024',
-    description:
-      'IPv6 routing lab exploring EIGRP control-plane behavior on a multi-router Cisco topology — classic and named modes, passive interfaces, route summarization, MD5/HMAC-SHA-256 authentication, and verification-first methodology that explains why routes appear and disappear rather than just pasting config.',
+    blurb: 'A multi-router Cisco lab on how IPv6 EIGRP decides which routes appear and disappear.',
+    result: 'Every routing change checked against live show command output.',
+    brief: [
+      { label: 'Problem', text: 'It is easy to paste a routing config that works without knowing why a route appears or disappears.' },
+      { label: 'What I built', text: 'A Packet Tracer network of three routers and two switches, using classic and named EIGRP, passive interfaces, route summaries and authentication.' },
+      { label: 'Result', text: 'Each change was confirmed in the neighbor, topology and routing tables. The configs are linked below.' },
+    ],
     tags: ['IPv6 EIGRP', 'Routing tuning & security', 'Topology documentation'],
     image: `${BASE}images/ipv6-network-card.webp`,
     fallback: `${BASE}images/ipv6-network-placeholder.svg`,
@@ -1262,6 +1293,11 @@ function ProjectDetailPage({ project }) {
                     {project.externalLabel || 'Live demo'}
                   </a>
                 ) : null}
+                {project.demo ? (
+                  <a href={project.demo} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
+                    Watch demo
+                  </a>
+                ) : null}
                 {project.github ? (
                   <a href={project.github} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
                     Repository
@@ -1282,6 +1318,15 @@ function ProjectDetailPage({ project }) {
               </div>
             ) : null}
 
+            <dl className={styles.projectBrief}>
+              {project.brief.map((item) => (
+                <div key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+
             {project.humanSummary?.length ? (
               <div className={styles.projectSummaryGrid}>
                 {project.humanSummary.map((item) => (
@@ -1295,15 +1340,9 @@ function ProjectDetailPage({ project }) {
 
             <div className={styles.detailGrid}>
               <div className={styles.detailContent}>
-                <p className={styles.detailLead}>
-                  {project.slug === 'blackboxnet'
-                    ? 'Architecture, design decisions, and a walkthrough of the live demo — pick up where the project card left off.'
-                    : 'A closer look at scope, methodology, and verification — what the project card couldn\'t fit.'}
-                </p>
-
                 <section className={styles.detailSection}>
                   <h2 className={styles.detailSectionTitle}>{project.overviewTitle || 'Overview'}</h2>
-                  <p className={styles.detailText}>{project.summary}</p>
+                  <p className={styles.detailText}>{renderRichText(project.summary)}</p>
                 </section>
 
                 {project.incidentFlow?.length ? (
@@ -1313,7 +1352,7 @@ function ProjectDetailPage({ project }) {
                       {project.incidentFlow.map((step) => (
                         <article key={step.title} className={styles.projectFlowCard}>
                           <p className={styles.projectFlowTitle}>{step.title}</p>
-                          <p className={styles.projectFlowText}>{step.text}</p>
+                          <p className={styles.projectFlowText}>{renderRichText(step.text)}</p>
                         </article>
                       ))}
                     </div>
@@ -1745,6 +1784,14 @@ export default function App() {
                     Ottawa, ON
                   </motion.p>
                   <motion.p
+                    className={styles.heroAvailability}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.22 }}
+                  >
+                    Open to new grad infrastructure and NetDevOps roles, from May 2027
+                  </motion.p>
+                  <motion.p
                     className={styles.heroProof}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -1930,7 +1977,8 @@ export default function App() {
                       <p className={styles.projectYear}>{project.year}</p>
                     </div>
                     <h2 className={styles.projectTitle}>{project.name}</h2>
-                    <p className={styles.projectDescription}>{project.description}</p>
+                    <p className={styles.projectDescription}>{project.blurb}</p>
+                    <p className={styles.projectOutcome}>{project.result}</p>
                     {project.github || project.external || project.slug ? (
                       <div className={styles.projectLinks}>
                         {project.github ? (
@@ -1941,6 +1989,11 @@ export default function App() {
                         {project.external ? (
                           <a href={project.external} target="_blank" rel="noreferrer">
                             {project.externalLabel || 'Live demo'}
+                          </a>
+                        ) : null}
+                        {project.demo ? (
+                          <a href={project.demo} target="_blank" rel="noreferrer">
+                            Watch demo
                           </a>
                         ) : null}
                         {project.slug ? (
@@ -1980,7 +2033,7 @@ export default function App() {
             <div className={styles.contactInfo}>
               <p className={styles.contactIntro}>
                 <span className={styles.contactIntroLine}>Seeking new grad roles in network engineering, NetDevOps and infrastructure.</span>
-                <span className={styles.contactIntroLine}>Graduating April 2027.</span>
+                <span className={styles.contactIntroLine}>Graduating April 2027, available from May.</span>
               </p>
               <div className={styles.contactLinks}>
                 {contactLinks.map((item) => (
