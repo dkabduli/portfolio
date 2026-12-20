@@ -4282,3 +4282,156 @@
     padding: 112px 0 48px;
   }
 }
+
+/* ---------- Detail pages: one outer box, flat sections inside ---------- */
+
+.flat .detailSection,
+.flat .detailSidebarCard,
+.flat .projectFlowCard,
+.flat .projectSummaryCard,
+.flat .projectScreenshotCard {
+  box-shadow: none;
+  background: none;
+}
+
+.flat .detailSection {
+  margin-top: 44px;
+  padding: 26px 0 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.flat .detailGrid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
+  gap: 48px;
+  margin-top: 0;
+}
+
+.flat .detailSidebar {
+  margin-top: 44px;
+  border-top: 1px solid var(--ink);
+}
+
+.flat .detailSidebarCard {
+  padding: 22px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.flat .detailSidebarCard:last-child {
+  border-bottom: 0;
+}
+
+.projectHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.projectHeadImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--ink);
+}
+
+.flat .projectSummaryGrid {
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.flat .projectSummaryCard {
+  padding: 16px 0;
+  border: 0;
+}
+
+.flat .projectFlowGrid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0;
+  border: 1px solid var(--ink);
+}
+
+.flat .projectFlowCard {
+  padding: 20px;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  margin-left: -1px;
+}
+
+.flat .projectScreenshotGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 28px;
+}
+
+.flat .projectScreenshotCard {
+  border: 0;
+}
+
+.flat .projectScreenshotCard:first-child:nth-last-child(odd),
+.flat .projectScreenshotPortrait {
+  grid-column: 1 / -1;
+}
+
+.flat .projectScreenshotImage,
+.flat .projectScreenshotPortrait {
+  border: 1px solid var(--ink);
+}
+
+.flat .projectScreenshotPortrait .projectScreenshotCaption {
+  padding: 24px;
+}
+
+.flat .projectScreenshotCaption {
+  padding: 14px 0 0;
+}
+
+.flat .projectScreenshotTitle {
+  margin-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.flat .projectScreenshotText {
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .projectHead,
+  .flat .detailGrid,
+  .flat .projectScreenshotGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projectHead {
+    gap: 24px;
+  }
+
+  .flat .detailSection,
+  .flat .detailSidebar {
+    margin-top: 32px;
+  }
+}
+
+.flat .projectScreenshotImage {
+  max-height: none;
+}
+
+.flat .projectScreenshotGrid,
+.flat .detailBullets {
+  padding-inline: 0;
+  margin-inline: 0;
+}
+
+.flat .projectScreenshotCard {
+  margin: 0;
+}
+
+.flat .projectSummaryGrid {
+  column-gap: 40px;
+}

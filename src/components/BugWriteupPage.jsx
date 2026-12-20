@@ -57,7 +57,7 @@ export default function BugWriteupPage({ backHref, onBack, homeHref, onHome, res
 
       <main className={styles.detailMain}>
         <div className={styles.container}>
-          <article className={`${styles.detailCard} ${styles.writeup}`}>
+          <article className={`${styles.detailCard} ${styles.flat} ${styles.writeup}`}>
             <p className={styles.detailLabel}>Write-up</p>
             <h1 className={styles.detailTitle}>How we found a bug in free5GC</h1>
             <div className={styles.detailMeta}>

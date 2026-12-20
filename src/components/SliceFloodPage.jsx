@@ -263,7 +263,7 @@ export default function SliceFloodPage({ projectHref, onProject, homeHref, onHom
 
       <main className={styles.detailMain}>
         <div className={styles.container}>
-          <article className={`${styles.detailCard} ${s.page}`}>
+          <article className={`${styles.detailCard} ${styles.flat} ${s.page}`}>
             <p className={styles.detailLabel}>Interactive demo</p>
             <h1 className={styles.detailTitle}>Flood the 5G slice</h1>
             <p className={s.intro}>

@@ -954,6 +954,8 @@ function ExperienceDetailPage({ job }) {
 }
 
 function ProjectDetailPage({ project }) {
+  // Links already sit in the header as buttons, so only the other facts are listed here.
+  const facts = (project.humanSummary || []).filter((item) => !/^(live|repository)/i.test(item.label))
   return (
     <div className={styles.detailPage}>
       <header className={styles.detailHeader}>
@@ -979,51 +981,60 @@ function ProjectDetailPage({ project }) {
 
       <main className={styles.detailMain}>
         <div className={styles.container}>
-          <article className={styles.detailCard}>
-            <p className={styles.detailLabel}>Project More Info</p>
-            <h1 className={styles.detailTitle}>{project.name}</h1>
-            <div className={styles.detailMeta}>
-              {project.detailMeta.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
+          <article className={`${styles.detailCard} ${styles.flat}`}>
+            <div className={styles.projectHead}>
+              <div>
+                <p className={styles.detailLabel}>Project</p>
+                <h1 className={styles.detailTitle}>{project.name}</h1>
+                <div className={styles.detailMeta}>
+                  {project.detailMeta.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
 
-            {project.tryHref || project.external || project.github || project.resourceLinks?.length ? (
-              <div className={styles.projectDetailLinks}>
-                {project.tryHref ? (
-                  <a href={project.tryHref} className={styles.primaryButton} onClick={internalNav(project.tryHref)}>
-                    Try the demo
-                  </a>
+                {project.tryHref || project.external || project.github || project.resourceLinks?.length ? (
+                  <div className={styles.projectDetailLinks}>
+                    {project.tryHref ? (
+                      <a href={project.tryHref} className={styles.primaryButton} onClick={internalNav(project.tryHref)}>
+                        Try the demo
+                      </a>
+                    ) : null}
+                    {project.external ? (
+                      <a href={project.external} className={styles.primaryButton} target="_blank" rel="noreferrer">
+                        {project.externalLabel || 'Live demo'}
+                      </a>
+                    ) : null}
+                    {project.demo ? (
+                      <a href={project.demo} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
+                        Watch demo
+                      </a>
+                    ) : null}
+                    {project.github ? (
+                      <a href={project.github} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
+                        Repository
+                      </a>
+                    ) : null}
+                    {project.resourceLinks?.map((link) =>
+                      link.href === project.external || link.href === project.github ? null : (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          className={styles.detailResumeLink}
+                          {...(link.internal ? { onClick: internalNav(link.href) } : { target: '_blank', rel: 'noreferrer' })}
+                        >
+                          {link.label}
+                        </a>
+                      ),
+                    )}
+                  </div>
                 ) : null}
-                {project.external ? (
-                  <a href={project.external} className={styles.primaryButton} target="_blank" rel="noreferrer">
-                    {project.externalLabel || 'Live demo'}
-                  </a>
-                ) : null}
-                {project.demo ? (
-                  <a href={project.demo} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
-                    Watch demo
-                  </a>
-                ) : null}
-                {project.github ? (
-                  <a href={project.github} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
-                    Repository
-                  </a>
-                ) : null}
-                {project.resourceLinks?.map((link) =>
-                  link.href === project.external || link.href === project.github ? null : (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className={styles.detailResumeLink}
-                      {...(link.internal ? { onClick: internalNav(link.href) } : { target: '_blank', rel: 'noreferrer' })}
-                    >
-                      {link.label}
-                    </a>
-                  ),
-                )}
               </div>
-            ) : null}
+              <img
+                src={project.detailImage?.src || project.image}
+                alt={project.detailImage?.alt || `${project.name} preview`}
+                className={styles.projectHeadImage}
+              />
+            </div>
 
             <dl className={styles.projectBrief}>
               {project.brief.map((item) => (
@@ -1034,9 +1045,9 @@ function ProjectDetailPage({ project }) {
               ))}
             </dl>
 
-            {project.humanSummary?.length ? (
+            {facts.length ? (
               <div className={styles.projectSummaryGrid}>
-                {project.humanSummary.map((item) => (
+                {facts.map((item) => (
                   <section key={item.label} className={styles.projectSummaryCard}>
                     <p className={styles.projectSummaryLabel}>{item.label}</p>
                     <p className={styles.projectSummaryValue}>{item.value}</p>
@@ -1052,20 +1063,6 @@ function ProjectDetailPage({ project }) {
                   <p className={styles.detailText}>{renderRichText(project.summary)}</p>
                 </section>
 
-                {project.incidentFlow?.length ? (
-                  <section className={styles.detailSection}>
-                    <h2 className={styles.detailSectionTitle}>{project.flowTitle || 'Process'}</h2>
-                    <div className={styles.projectFlowGrid}>
-                      {project.incidentFlow.map((step) => (
-                        <article key={step.title} className={styles.projectFlowCard}>
-                          <p className={styles.projectFlowTitle}>{step.title}</p>
-                          <p className={styles.projectFlowText}>{renderRichText(step.text)}</p>
-                        </article>
-                      ))}
-                    </div>
-                  </section>
-                ) : null}
-
                 {project.deepDive?.length ? (
                   <section className={styles.detailSection}>
                     <h2 className={styles.detailSectionTitle}>{project.deepDiveTitle || 'Details'}</h2>
@@ -1077,46 +1074,9 @@ function ProjectDetailPage({ project }) {
                   </section>
                 ) : null}
 
-                <section className={styles.detailSection}>
-                  <div className={styles.projectScreenshotHeader}>
-                    <div>
-                      <h2 className={styles.detailSectionTitle}>Featured Screens</h2>
-                      <p className={styles.detailText}>{project.screenshotsIntro || 'Selected screenshots and supporting context.'}</p>
-                    </div>
-                  </div>
-                  <div className={styles.projectScreenshotGrid}>
-                    {project.screenshots.map((shot) => (
-                      <figure
-                        key={shot.title}
-                        className={`${styles.projectScreenshotCard} ${shot.portrait ? styles.projectScreenshotPortrait : ''}`.trim()}
-                      >
-                        {shot.portrait ? (
-                          <div className={styles.projectScreenshotStage}>
-                            <img src={shot.src} alt={shot.alt} className={styles.projectScreenshotPhone} />
-                          </div>
-                        ) : (
-                          <img src={shot.src} alt={shot.alt} className={styles.projectScreenshotImage} />
-                        )}
-                        <figcaption className={styles.projectScreenshotCaption}>
-                          <p className={styles.projectScreenshotEyebrow}>{shot.eyebrow}</p>
-                          <h3 className={styles.projectScreenshotTitle}>{shot.title}</h3>
-                          <p className={styles.projectScreenshotText}>{shot.caption}</p>
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </section>
               </div>
 
               <aside className={styles.detailSidebar}>
-                <div className={styles.detailImageCard}>
-                  <img
-                    src={project.detailImage?.src || project.image}
-                    alt={project.detailImage?.alt || `${project.name} preview`}
-                    className={`${styles.detailImage} ${project.detailImage ? styles.detailImageNatural : styles.detailImageContain}`}
-                  />
-                </div>
-
                 <div className={styles.detailSidebarCard}>
                   <p className={styles.projectSidebarLabel}>Stack</p>
                   <div className={styles.detailSkills}>
@@ -1156,6 +1116,50 @@ function ProjectDetailPage({ project }) {
                 ) : null}
               </aside>
             </div>
+
+            {project.incidentFlow?.length ? (
+              <section className={styles.detailSection}>
+                <h2 className={styles.detailSectionTitle}>{project.flowTitle || 'Process'}</h2>
+                <div className={styles.projectFlowGrid}>
+                  {project.incidentFlow.map((step) => (
+                    <article key={step.title} className={styles.projectFlowCard}>
+                      <p className={styles.projectFlowTitle}>{step.title}</p>
+                      <p className={styles.projectFlowText}>{renderRichText(step.text)}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            <section className={styles.detailSection}>
+              <div className={styles.projectScreenshotHeader}>
+                <div>
+                  <h2 className={styles.detailSectionTitle}>Screenshots</h2>
+                  <p className={styles.detailText}>{project.screenshotsIntro || 'Selected screenshots and supporting context.'}</p>
+                </div>
+              </div>
+              <div className={styles.projectScreenshotGrid}>
+                {project.screenshots.map((shot) => (
+                  <figure
+                    key={shot.title}
+                    className={`${styles.projectScreenshotCard} ${shot.portrait ? styles.projectScreenshotPortrait : ''}`.trim()}
+                  >
+                    {shot.portrait ? (
+                      <div className={styles.projectScreenshotStage}>
+                        <img src={shot.src} alt={shot.alt} className={styles.projectScreenshotPhone} />
+                      </div>
+                    ) : (
+                      <img src={shot.src} alt={shot.alt} className={styles.projectScreenshotImage} />
+                    )}
+                    <figcaption className={styles.projectScreenshotCaption}>
+                      <p className={styles.projectScreenshotEyebrow}>{shot.eyebrow}</p>
+                      <h3 className={styles.projectScreenshotTitle}>{shot.title}</h3>
+                      <p className={styles.projectScreenshotText}>{shot.caption}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
           </article>
         </div>
       </main>
