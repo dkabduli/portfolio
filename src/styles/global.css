@@ -45,7 +45,8 @@
 }
 
 :root {
-  --bg: #ffffff;
+  --bg: #fbfaf7;
+  --rule: #e3e0d8;
   --surface: #ffffff;
   --ink: #0a0a0a;
   --navy: #0a0a0a;

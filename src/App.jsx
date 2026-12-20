@@ -42,7 +42,15 @@ const QUICK_STATS = [
 ]
 
 
-const KEY_STRENGTHS = ['Infrastructure', 'Automation', 'NetDevOps', 'Full-Stack']
+const GITHUB_URL = contactMethods.find((item) => item.id === 'github')?.href || 'https://github.com'
+
+// The short row of proof under the hero. Each one is backed up further down the page.
+const HIGHLIGHTS = [
+  { title: '3 co-op terms', text: 'Shared Services Canada, on production networks' },
+  { title: 'Open-source fix', text: 'Found a bug in free5GC, a 5G core.', link: { label: 'Read how →', href: 'bug' } },
+  { title: '56.8 ms to 0.52 ms', text: 'Safety-slice latency under a flood, in my 5G capstone' },
+  { title: 'Founding developer', text: '4Ummah, since September 2026' },
+]
 
 const EDUCATION = {
   institution: 'Carleton University',
@@ -77,49 +85,34 @@ const EXPERIENCE = [
     company: '4Ummah',
     logo: `${BASE}images/4ummah-symbol.webp`,
     link: { label: 'Visit 4ummah.co', href: 'https://4ummah.co' },
-    highlights: [
-      'Built the organisation side **end to end**, from registration and admin review to job postings, on **Next.js** and **Supabase**.',
-      'Pulled real listings in automatically: job postings from company **applicant tracking systems** and apps from the **App Store**.',
-      'Built the **events** browse and the experience filter for **jobs**, with **100+ commits** shipped through code review on a team of **5**.',
-    ],
+    summary: 'Built company sign-up, admin review and job posting end to end, on Next.js and Supabase.',
   },
   {
     slug: 'infrastructure-dev-intern',
     layer: 'Platforms',
     period: 'MAY 2026 — SEPT 2026',
     title: 'Infrastructure Dev Intern',
+    summary: 'Shipped a production intake app that replaced an Excel process.',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    highlights: [
-      'Shipped a **production** intake platform replacing a legacy Excel process — **Next.js**, **PostgreSQL**, **Entra SSO**.',
-      'Automated ticket intake across **10+ service areas** with **n8n** and a tested **Python** mailbox-to-**Taiga** service.',
-      '**Zero-data-loss** migration of n8n and DocuSeal, cutting recovery time from **20–30 min** to **under 10**.',
-    ],
   },
   {
     slug: 'netdevops-intern',
     layer: 'Automation',
     period: 'APR 2025 — APR 2026',
     title: 'NetDevOps Intern',
+    summary: 'Cut certificate requests from 20–30 minutes to under 2 with Ansible.',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    highlights: [
-      'Cut certificate provisioning from **20–30 min** to **under 2** with a reusable **Ansible** role.',
-      'Cut incident detection from **hours to minutes** by gating **GitLab CI/CD** on **Zabbix** health checks.',
-      'Automated health polling for **75+ devices**; a **REST API** audit found **132** inactive GitLab accounts.',
-    ],
   },
   {
     slug: 'lan-operations-technician',
     layer: 'Network',
     period: 'MAY 2024 — APR 2025',
     title: 'LAN Operations Technician',
+    summary: 'Upgraded 50+ Juniper switches to meet the security baseline.',
     company: 'Shared Services Canada',
     location: 'Ottawa, Ontario',
-    highlights: [
-      'Brought **50+ Juniper switches** into security baseline compliance with scripted firmware upgrades.',
-      '**~40%** faster bridge-call resolution across **10+ NCR sites** with standardized topology docs.',
-    ],
   },
 ]
 
@@ -680,29 +673,6 @@ const PROJECTS = [
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*<>/'
 
-function useScramble(finalText, { duration = 1100, skip = false } = {}) {
-  const [text, setText] = useState(finalText)
-  useEffect(() => {
-    if (skip) { setText(finalText); return }
-    let frame = 0
-    const totalFrames = Math.floor(duration / 28)
-    const id = setInterval(() => {
-      frame++
-      const progress = frame / totalFrames
-      setText(
-        finalText.split('').map((char, i) => {
-          if (char === ' ') return ' '
-          if (i / finalText.length < progress) return char
-          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
-        }).join('')
-      )
-      if (frame >= totalFrames) { clearInterval(id); setText(finalText) }
-    }, 28)
-    return () => clearInterval(id)
-  }, [finalText, duration, skip])
-  return text
-}
-
 function AnimatedStat({ value, label }) {
   const shouldReduceMotion = useReducedMotion()
   const match = value.match(/^(\d+)(.*)$/)
@@ -832,14 +802,6 @@ function TopologyGraphic() {
 
 function LogoMark() {
   return <span className={styles.logoMark}>ARB</span>
-}
-
-function PlaceholderLogo({ src = `${BASE}images/ssc-logo.webp` }) {
-  return (
-    <span className={styles.companyLogoWrap} aria-hidden="true">
-      <img src={src} alt="" className={styles.companyLogo} loading="lazy" />
-    </span>
-  )
 }
 
 const HERO_PHOTOS = [
@@ -1207,7 +1169,6 @@ export default function App() {
   const [mounted, setMounted] = useState(false)
   const [detailRoute, setDetailRoute] = useState(getDetailRoute)
   const shouldReduceMotion = useReducedMotion()
-  const kickerText = useScramble('$ whoami', { duration: 1100, skip: !!shouldReduceMotion })
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -1309,43 +1270,6 @@ export default function App() {
   }, [onDetailPage])
 
   const [activeJob, setActiveJob] = useState(0)
-  const timelineItemRefs = useRef([])
-
-  useEffect(() => {
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const focusLine = window.innerHeight * 0.42
-      let best = 0
-      let bestDistance = Infinity
-      timelineItemRefs.current.forEach((el, i) => {
-        if (!el) return
-        const rect = el.getBoundingClientRect()
-        const distance = rect.top <= focusLine && rect.bottom >= focusLine ? 0 : Math.min(Math.abs(rect.top - focusLine), Math.abs(rect.bottom - focusLine))
-        if (distance < bestDistance) {
-          bestDistance = distance
-          best = i
-        }
-      })
-      setActiveJob(best)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [activeExperienceDetail, activeProjectDetail])
-
-  const scrollToJob = useCallback((index) => {
-    timelineItemRefs.current[index]?.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth', block: 'center' })
-  }, [shouldReduceMotion])
-
   const pageTransition = shouldReduceMotion
     ? {}
     : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.22, ease: 'easeInOut' } }
@@ -1508,14 +1432,6 @@ export default function App() {
             <div className={styles.container}>
               <div className={styles.heroGrid}>
                 <div className={styles.heroCopy}>
-                  <motion.p
-                    className={styles.heroKicker}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0 }}
-                  >
-                    {kickerText}
-                  </motion.p>
                   <motion.h1
                     className={styles.heroTitle}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -1526,78 +1442,47 @@ export default function App() {
                     <span className={styles.heroTitleLine}>Baseem</span>
                   </motion.h1>
                   <motion.p
-                    className={styles.heroMeta}
+                    className={styles.heroLede}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.15 }}
                   >
-                    <span className={styles.heroMetaLine}>Infrastructure &amp; NetDevOps</span>
-                    <span className={styles.heroMetaLine}>Founding Developer at 4Ummah · <span className={styles.noWrap}>Carleton B.IT. '27</span></span>
+                    I automate networks and build the software that runs on them.
                   </motion.p>
                   <motion.p
-                    className={styles.heroLocation}
+                    className={styles.heroFacts}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.2 }}
                   >
-                    Ottawa, ON
+                    Infrastructure &amp; NetDevOps · <span className={styles.noWrap}>Carleton B.IT. '27</span> · Ottawa
                   </motion.p>
                   <motion.p
-                    className={styles.heroAvailability}
+                    className={styles.heroOpen}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.22 }}
+                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.25 }}
                   >
+                    <span className={styles.heroOpenDot} aria-hidden="true" />
                     Open to new grad infrastructure and NetDevOps roles, from May 2027
                   </motion.p>
-                  <motion.p
-                    className={styles.heroProof}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.24 }}
-                  >
-                    Found and submitted a fix for a bug in free5GC, an open-source 5G core.{' '}
-                    <a href={BUG_WRITEUP_HREF} onClick={handleDetailNav(BUG_WRITEUP_HREF)}>
-                      Read how →
-                    </a>
-                  </motion.p>
-                  <motion.p
-                    className={styles.heroBody}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.28 }}
-                  >
-                    Founding software developer at 4Ummah, after three co-op terms at Shared Services Canada building production systems: a full-stack intake platform (Next.js/PostgreSQL), Ansible-based provisioning, Zabbix CI/CD pipelines and mailbox-to-ticket automation, all under federal change control.
-                  </motion.p>
-                  <motion.div
-                    className={styles.heroStrengths}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.38 }}
-                  >
-                    {KEY_STRENGTHS.map((item) => (
-                      <span key={item} className={styles.heroStrengthTag}>
-                        {item}
-                      </span>
-                    ))}
-                  </motion.div>
                   <motion.div
                     className={styles.heroActions}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.44 }}
+                    transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.32 }}
                   >
                     <a href={RESUME_PAGE_HREF} className={styles.primaryButton} onClick={handleDetailNav(RESUME_PAGE_HREF)}>
-                      View Resume
+                      View résumé
+                    </a>
+                    <a href="#projects" className={styles.secondaryLink}>
+                      See projects →
                     </a>
                     <a href={LINKEDIN_URL} className={styles.secondaryLink} target="_blank" rel="noreferrer">
                       LinkedIn
                     </a>
-                    <a href={EMAIL_URL} className={styles.secondaryLink}>
-                      Contact
-                    </a>
-                    <a href="#projects" className={styles.secondaryLink}>
-                      View Projects →
+                    <a href={GITHUB_URL} className={styles.secondaryLink} target="_blank" rel="noreferrer">
+                      GitHub
                     </a>
                   </motion.div>
                 </div>
@@ -1611,6 +1496,27 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </section>
+
+          <section className={styles.highlights} aria-label="Highlights">
+            <ul className={`${styles.container} ${styles.highlightList}`}>
+              {HIGHLIGHTS.map((item) => (
+                <li key={item.title} className={styles.highlightItem}>
+                  <strong>{item.title}</strong>
+                  <span>
+                    {item.text}
+                    {item.link ? (
+                      <>
+                        {' '}
+                        <a href={BUG_WRITEUP_HREF} onClick={handleDetailNav(BUG_WRITEUP_HREF)}>
+                          {item.link.label}
+                        </a>
+                      </>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <Section id="about" label="// 00 — ABOUT">
@@ -1656,50 +1562,38 @@ export default function App() {
 
           <Section id="experience" label="// 01 — EXPERIENCE">
             <div className={styles.experienceLayout}>
-              <div className={styles.timeline}>
-                {EXPERIENCE.map((job, index) => (
-                  <article
-                    key={job.title}
-                    id={`experience-${job.slug}`}
-                    ref={(el) => {
-                      timelineItemRefs.current[index] = el
-                    }}
-                    className={`${styles.timelineItem} ${index === activeJob ? styles.timelineItemActive : ''}`.trim()}
-                  >
-                    <span className={styles.timelineDot} aria-hidden="true" />
-                    <div className={styles.timelineCard}>
-                      <div className={styles.timelineMetaRow}>
-                        <p className={styles.timelinePeriod}>{job.period}</p>
-                        <span className={styles.timelineLayer}>
-                          L{EXPERIENCE.length - index} · {job.layer}
-                        </span>
+              <ol className={styles.jobList}>
+                {EXPERIENCE.map((job, index) => {
+                  const href = routeHref(`${EXPERIENCE_ROUTE_PREFIX}${job.slug}`)
+                  return (
+                    <li
+                      key={job.slug}
+                      id={`experience-${job.slug}`}
+                      className={`${styles.jobRow} ${index === activeJob ? styles.jobRowActive : ''}`.trim()}
+                      onMouseEnter={() => setActiveJob(index)}
+                      onFocus={() => setActiveJob(index)}
+                    >
+                      <p className={styles.jobPeriod}>{job.period}</p>
+                      <div className={styles.jobBody}>
+                        <h2 className={styles.jobTitle}>{job.title}</h2>
+                        <p className={styles.jobCompany}>{job.company}</p>
+                        <p className={styles.jobSummary}>{job.summary}</p>
+                        {hasExperienceDetails(job) ? (
+                          <a href={href} className={styles.jobLink} onClick={handleDetailNav(href)} aria-label={`Details: ${job.title} at ${job.company}`}>
+                            Details →
+                          </a>
+                        ) : null}
                       </div>
-                      <h2 className={styles.timelineTitle}>{job.title}</h2>
-                      <div className={styles.timelineCompanyRow}>
-                        <p className={styles.timelineCompany}>{job.company}</p>
-                        <PlaceholderLogo src={job.logo} />
-                      </div>
-                      {job.highlights.length ? (
-                        <ul className={styles.timelineBullets}>
-                          {job.highlights.map((bullet) => (
-                            <li key={bullet}>{renderRichText(bullet)}</li>
-                          ))}
-                        </ul>
-                      ) : null}
-                      {hasExperienceDetails(job) ? (
-                        <a href={routeHref(`${EXPERIENCE_ROUTE_PREFIX}${job.slug}`)} className={styles.caseStudyLink} onClick={handleDetailNav(routeHref(`${EXPERIENCE_ROUTE_PREFIX}${job.slug}`))}>
-                          Read more →
-                        </a>
-                      ) : null}
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <CareerStack jobs={EXPERIENCE} activeIndex={activeJob} onSelect={scrollToJob} />
+                      <img src={job.logo || `${BASE}images/ssc-logo.webp`} alt="" className={`${styles.jobLogo} ${job.logo ? styles.jobLogoTight : ''}`.trim()} loading="lazy" />
+                    </li>
+                  )
+                })}
+              </ol>
+              <CareerStack jobs={EXPERIENCE} activeIndex={activeJob} onSelect={setActiveJob} />
             </div>
 
             <a href={RESUME_PAGE_HREF} className={styles.resumeLink} onClick={handleDetailNav(RESUME_PAGE_HREF)}>
-              View full resume →
+              View full résumé →
             </a>
           </Section>
 

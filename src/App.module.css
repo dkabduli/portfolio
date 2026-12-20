@@ -2967,7 +2967,7 @@
 
 .navWrap,
 .navWrapScrolled {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(251, 250, 247, 0.96);
   border-bottom: 2px solid var(--ink);
   box-shadow: none;
 }
@@ -3187,7 +3187,7 @@
 }
 
 .detailHeader {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(251, 250, 247, 0.96);
   border-bottom: 2px solid var(--ink);
 }
 
@@ -4045,4 +4045,240 @@
 
 .projectSummaryValue {
   overflow-wrap: anywhere;
+}
+
+/* ---------- Homepage: shorter hero, highlights strip, compact job rows ---------- */
+
+.heroLede {
+  max-width: 34ch;
+  margin: 28px 0 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.heroFacts {
+  margin: 14px 0 0;
+  color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.heroOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin: 26px 0 0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fff3b8;
+  color: var(--ink);
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.heroOpenDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.highlights {
+  padding-bottom: 8px;
+}
+
+.highlightList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.highlightItem {
+  padding: 24px 24px 24px 0;
+}
+
+.highlightItem + .highlightItem {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.highlightItem strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.highlightItem span {
+  display: block;
+  margin-top: 6px;
+  color: var(--slate);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.highlightItem a {
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jobList {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.jobRow {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 84px;
+  gap: 24px;
+  align-items: start;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 110px;
+}
+
+.jobPeriod {
+  margin: 0;
+  padding-top: 7px;
+  color: var(--mist);
+  font-family: var(--font-mono-alt);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.jobTitle {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  transition: color 160ms ease;
+}
+
+.jobRowActive .jobTitle {
+  color: var(--accent);
+}
+
+.jobCompany {
+  margin: 4px 0 0;
+  color: var(--slate);
+}
+
+.jobSummary {
+  max-width: 52ch;
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.jobLink {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.jobLink:hover,
+.jobLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jobLogo {
+  justify-self: end;
+  width: 84px;
+  height: 84px;
+  margin-top: -8px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* The 4Ummah mark fills its file edge to edge, so it needs less room than the others. */
+.jobLogoTight {
+  width: 60px;
+  height: 60px;
+  margin-top: 0;
+}
+
+@media (max-width: 1024px) {
+  .highlightList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .highlightItem:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .highlightItem:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 640px) {
+  .jobRow {
+    grid-template-columns: minmax(0, 1fr) 60px;
+    gap: 6px 16px;
+  }
+
+  .jobPeriod {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .jobLogo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .jobLogoTight {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .highlightList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlightItem,
+  .highlightItem + .highlightItem {
+    padding: 18px 0;
+    border-left: 0;
+  }
+
+  .highlightItem + .highlightItem {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* The hero is short now, so it no longer fills the whole screen. */
+.hero {
+  min-height: 0;
+  padding: 168px 0 72px;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 112px 0 48px;
+  }
 }
