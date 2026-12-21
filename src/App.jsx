@@ -10,7 +10,7 @@ import BugWriteupPage from './components/BugWriteupPage'
 import ExperienceVisuals, { ExperienceDetails } from './components/ExperienceVisuals'
 import { EXPERIENCE_DETAILS } from './data/experienceDetails'
 import { BUG_WRITEUP_PATH, SLICE_DEMO_PATH, metaForRoute } from './data/pageMeta'
-import { getDetailRoute, isPlainClick, routeHref } from './routes'
+import { getDetailRoute, isPlainClick, pushBack, pushRoute, routeHref } from './routes'
 
 const SliceFloodPage = lazy(() => import('./components/SliceFloodPage'))
 
@@ -885,8 +885,8 @@ function ContactMethodIcon({ id }) {
   )
 }
 
-function navigateTo(href) {
-  window.history.pushState(null, '', href)
+function navigateTo(href, fromElement) {
+  pushRoute(href, fromElement)
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
@@ -894,7 +894,15 @@ function navigateTo(href) {
 const internalNav = (href) => (e) => {
   if (!isPlainClick(e)) return
   e.preventDefault()
-  navigateTo(href)
+  navigateTo(href, e.currentTarget)
+}
+
+/** Click handler for "Back to portfolio": returns to where the visitor came from, or to the fallback if they landed here directly. */
+const backNav = (fallbackHref) => (e) => {
+  if (!isPlainClick(e)) return
+  e.preventDefault()
+  pushBack(fallbackHref)
+  window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
 function ExperienceDetailPage({ job }) {
@@ -903,7 +911,7 @@ function ExperienceDetailPage({ job }) {
       <header className={styles.detailHeader}>
         <div className={styles.container}>
           <div className={styles.detailNav}>
-            <a href={`${BASE}#experience-${job.slug}`} className={styles.detailBackLink} onClick={internalNav(`${BASE}#experience-${job.slug}`)}>
+            <a href={`${BASE}#experience-${job.slug}`} className={styles.detailBackLink} onClick={backNav(`${BASE}#experience-${job.slug}`)}>
               ← Back to portfolio
             </a>
             <div className={styles.detailActions}>
@@ -991,7 +999,7 @@ function ProjectsIndexPage() {
       <header className={styles.detailHeader}>
         <div className={styles.container}>
           <div className={styles.detailNav}>
-            <a href={`${BASE}#projects`} className={styles.detailBackLink} onClick={internalNav(`${BASE}#projects`)}>
+            <a href={`${BASE}#projects`} className={styles.detailBackLink} onClick={backNav(`${BASE}#projects`)}>
               ← Back to portfolio
             </a>
             <div className={styles.detailActions}>
@@ -1067,7 +1075,7 @@ function ProjectDetailPage({ project }) {
       <header className={styles.detailHeader}>
         <div className={styles.container}>
           <div className={styles.detailNav}>
-            <a href={`${BASE}#projects`} className={styles.detailBackLink} onClick={internalNav(`${BASE}#projects`)}>
+            <a href={`${BASE}#projects`} className={styles.detailBackLink} onClick={backNav(`${BASE}#projects`)}>
               ← Back to portfolio
             </a>
             <div className={styles.detailActions}>
@@ -1334,7 +1342,7 @@ export default function App() {
   const handleDetailNav = useCallback((href) => (e) => {
     if (!isPlainClick(e)) return
     e.preventDefault()
-    window.history.pushState(null, '', href)
+    pushRoute(href, e.currentTarget)
     setDetailRoute(getDetailRoute())
   }, [])
 
@@ -1361,7 +1369,8 @@ export default function App() {
     const returning = wasOnDetailPage.current && !onDetailPage
     wasOnDetailPage.current = onDetailPage
     if (!returning) return undefined
-    const id = decodeURIComponent(window.location.hash.slice(1))
+    const fromHash = decodeURIComponent(window.location.hash.slice(1))
+    const id = fromHash || window.history.state?.anchor
     if (!id || id.startsWith('/')) return undefined
     let frame = 0
     const started = performance.now()
@@ -1371,7 +1380,7 @@ export default function App() {
       if (target) {
         target.scrollIntoView({ behavior: 'instant', block: target.tagName === 'ARTICLE' ? 'center' : 'start' })
         // The return target is one-off; a reload after this should start at the top.
-        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+        if (fromHash) window.history.replaceState(null, '', window.location.pathname + window.location.search)
         return
       }
       if (performance.now() - started < 2000) frame = requestAnimationFrame(seek)
@@ -1407,7 +1416,7 @@ export default function App() {
               pdfUrl={RESUME_URL}
               linkedinUrl={LINKEDIN_URL}
               emailUrl={EMAIL_URL}
-              onBack={internalNav(BASE)}
+              onBack={backNav(BASE)}
             />
           </motion.div>
         ) : activeWriteup ? (
@@ -1416,7 +1425,7 @@ export default function App() {
               backHref={routeHref('projects/5g-network-slicing')}
               onBack={internalNav(routeHref('projects/5g-network-slicing'))}
               homeHref={BASE}
-              onHome={internalNav(BASE)}
+              onHome={backNav(`${BASE}#projects`)}
               resumeHref={RESUME_PAGE_HREF}
               onResume={internalNav(RESUME_PAGE_HREF)}
             />
@@ -1428,7 +1437,7 @@ export default function App() {
                 projectHref={routeHref('projects/5g-network-slicing')}
                 onProject={internalNav(routeHref('projects/5g-network-slicing'))}
                 homeHref={BASE}
-                onHome={internalNav(BASE)}
+                onHome={backNav(`${BASE}#projects`)}
                 resumeHref={RESUME_PAGE_HREF}
                 onResume={internalNav(RESUME_PAGE_HREF)}
               />
