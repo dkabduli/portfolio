@@ -3,7 +3,6 @@ import { LazyMotion, domAnimation, motion, AnimatePresence, useReducedMotion, us
 import { contactMethods } from './data/contact'
 import styles from './App.module.css'
 import CareerStack from './components/CareerStack'
-import ProjectCarousel from './components/ProjectCarousel'
 import SkillsToolbox from './components/SkillsToolbox'
 import ResumePage from './components/ResumePage'
 import GithubActivity from './components/GithubActivity'
@@ -24,6 +23,8 @@ const LINKEDIN_URL = contactMethods.find((item) => item.id === 'linkedin')?.href
 const EMAIL_URL = contactMethods.find((item) => item.id === 'email')?.href || 'mailto:'
 const EXPERIENCE_ROUTE_PREFIX = 'experience/'
 const PROJECT_ROUTE_PREFIX = 'projects/'
+const PROJECTS_INDEX_PATH = 'projects'
+const PROJECTS_INDEX_HREF = routeHref(PROJECTS_INDEX_PATH)
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -165,6 +166,7 @@ const PROJECTS = [
   {
     name: 'VisionCompanion',
     slug: 'visioncompanion',
+    short: 'AI accessibility app',
     year: '2026',
     blurb: 'An AI walking companion that speaks street hazards to blind and low-vision pedestrians. Built at Hack the Hill III.',
     result: 'Warns about a hazard roughly 2 seconds after the camera sees it, in English or French.',
@@ -267,6 +269,7 @@ const PROJECTS = [
   {
     name: '5G Network Slicing Capstone',
     slug: '5g-network-slicing',
+    short: 'Three slices on one 5G core',
     year: '2026–27',
     status: 'Ongoing',
     blurb: 'Three isolated 5G slices for an O-Train station, sharing one physical link. Team capstone, in progress.',
@@ -368,6 +371,7 @@ const PROJECTS = [
   {
     name: 'Shop Elsewhere Arnprior',
     slug: 'shop-elsewhere-arnprior',
+    short: 'Client online shop',
     year: '2026',
     status: 'Client project',
     blurb: 'An online shop for a small Arnprior business selling native plants and organic sourdough. Freelance client work.',
@@ -439,6 +443,7 @@ const PROJECTS = [
   {
     name: 'BlackBoxNet',
     slug: 'blackboxnet',
+    short: 'Network outage replay',
     year: '2026',
     blurb: 'A flight recorder for networks: replay an outage step by step and see which config change caused it.',
     result: '12 replayable outages across Cisco, Juniper and Nokia, live in the browser.',
@@ -528,6 +533,7 @@ const PROJECTS = [
   {
     name: 'RedLight Sentinel',
     slug: 'redlight-sentinel',
+    short: 'Embedded red-light camera',
     year: '2026',
     blurb: 'A red-light camera on a bare-metal Arduino Uno. Team of two: I designed the circuit and ran the serial testing.',
     result: 'Flags each car that runs the red once, and ignores cars waiting at the line.',
@@ -597,6 +603,7 @@ const PROJECTS = [
   {
     name: 'IPv6 EIGRP Network',
     slug: 'ipv6-eigrp-network',
+    short: 'Cisco routing lab',
     year: '2024',
     blurb: 'A multi-router Cisco lab on how IPv6 EIGRP decides which routes appear and disappear.',
     result: 'Every routing change checked against live show command output.',
@@ -834,21 +841,6 @@ function HeroPhotoNodes() {
   )
 }
 
-function ProjectImage({ project }) {
-  const [src, setSrc] = useState(project.image || project.fallback)
-
-  return (
-    <img
-      src={src}
-      alt={`${project.name} project preview`}
-      className={styles.projectImage}
-      loading="lazy"
-      style={{ objectPosition: project.imagePosition || 'center center' }}
-      onError={() => setSrc(project.fallback)}
-    />
-  )
-}
-
 function ContactMethodIcon({ id }) {
   if (id === 'linkedin') {
     return (
@@ -947,6 +939,120 @@ function ExperienceDetailPage({ job }) {
             </ExperienceVisuals>
             <ExperienceDetails items={EXPERIENCE_DETAILS[job.slug]} renderText={renderRichText} />
           </article>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+function FeaturedDemo({ onNav }) {
+  const capstoneHref = routeHref(`${PROJECT_ROUTE_PREFIX}5g-network-slicing`)
+  return (
+    <article className={styles.featuredDemo}>
+      <div className={styles.featuredDemoCopy}>
+        <p className={styles.featuredDemoBadge}>Try it in your browser</p>
+        <h2 className={styles.featuredDemoTitle}>Flood the 5G slice</h2>
+        <p className={styles.featuredDemoText}>
+          Passengers and station safety systems share one link. Flood it, pick how the link handles its queue, and watch what happens to safety
+          traffic. Every dot is a real ping from my capstone testbed.
+        </p>
+        <dl className={styles.featuredDemoStats}>
+          <div>
+            <dt>56.8 ms</dt>
+            <dd>safety latency, one shared queue</dd>
+          </div>
+          <div>
+            <dt>0.52 ms</dt>
+            <dd>with a lane per slice</dd>
+          </div>
+        </dl>
+        <div className={styles.featuredDemoActions}>
+          <a href={SLICE_DEMO_HREF} className={styles.primaryButton} onClick={onNav(SLICE_DEMO_HREF)}>
+            Try the demo
+          </a>
+          <a href={capstoneHref} className={styles.secondaryLink} onClick={onNav(capstoneHref)}>
+            About the capstone →
+          </a>
+          <a href={BUG_WRITEUP_HREF} className={styles.secondaryLink} onClick={onNav(BUG_WRITEUP_HREF)}>
+            How we found a free5GC bug →
+          </a>
+        </div>
+      </div>
+      <a href={SLICE_DEMO_HREF} className={styles.featuredDemoMedia} onClick={onNav(SLICE_DEMO_HREF)} aria-label="Open the 5G slice demo">
+        <img src={`${BASE}images/slice-flood-chart.webp`} alt="Chart of safety pings: around 55 ms on a shared line, under 1 ms with a lane per slice" loading="lazy" />
+      </a>
+    </article>
+  )
+}
+
+function ProjectsIndexPage() {
+  return (
+    <div className={styles.detailPage}>
+      <header className={styles.detailHeader}>
+        <div className={styles.container}>
+          <div className={styles.detailNav}>
+            <a href={`${BASE}#projects`} className={styles.detailBackLink} onClick={internalNav(`${BASE}#projects`)}>
+              ← Back to portfolio
+            </a>
+            <div className={styles.detailActions}>
+              <a href={RESUME_PAGE_HREF} className={styles.detailResumeLink} onClick={internalNav(RESUME_PAGE_HREF)}>
+                Resume
+              </a>
+              <a href={LINKEDIN_URL} className={styles.detailResumeLink} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+              <a href={EMAIL_URL} className={styles.detailResumeLink}>
+                Contact
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className={styles.detailMain}>
+        <div className={styles.container}>
+          <h1 className={styles.projectsIndexTitle}>Projects</h1>
+          <p className={styles.projectsIndexLede}>
+            Six projects from school, hackathons, client work and my own time. Each one has a page with what it does, how it was built and what came
+            out of it.
+          </p>
+          <FeaturedDemo onNav={internalNav} />
+          <ul className={styles.projectsIndexGrid}>
+            {PROJECTS.map((project) => {
+              const href = routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)
+              return (
+                <li key={project.slug} className={styles.projectGridCard}>
+                  <a href={href} onClick={internalNav(href)} className={styles.projectGridMedia} tabIndex={-1} aria-hidden="true">
+                    <img src={project.image} alt="" loading="lazy" style={{ objectPosition: project.imagePosition || 'center center' }} />
+                  </a>
+                  <div className={styles.projectGridBody}>
+                    <p className={styles.projectGridYear}>
+                      {project.year}
+                      {project.status ? ` · ${project.status}` : ''}
+                    </p>
+                    <h2 className={styles.projectGridTitle}>{project.name}</h2>
+                    <p className={styles.projectGridText}>{project.blurb}</p>
+                    <p className={styles.projectGridResult}>{project.result}</p>
+                    <p className={styles.projectGridTags}>{project.tags.slice(0, 4).join(' · ')}</p>
+                    <div className={styles.projectGridLinks}>
+                      {project.external ? (
+                        <a href={project.external} target="_blank" rel="noreferrer">
+                          {project.externalLabel || 'Live demo'}
+                        </a>
+                      ) : project.github ? (
+                        <a href={project.github} target="_blank" rel="noreferrer">
+                          GitHub
+                        </a>
+                      ) : null}
+                      <a href={href} onClick={internalNav(href)}>
+                        Case study →
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </main>
     </div>
@@ -1191,6 +1297,7 @@ export default function App() {
   const activeResume = detailRoute === 'resume'
   const activeWriteup = detailRoute === BUG_WRITEUP_PATH
   const activeSliceDemo = detailRoute === SLICE_DEMO_PATH
+  const activeProjectsIndex = detailRoute === PROJECTS_INDEX_PATH
 
   useEffect(() => {
     setMounted(true)
@@ -1232,9 +1339,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!activeExperienceDetail && !activeProjectDetail && !activeResume && !activeWriteup && !activeSliceDemo) return
+    if (!activeExperienceDetail && !activeProjectDetail && !activeResume && !activeWriteup && !activeSliceDemo && !activeProjectsIndex) return
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [activeExperienceDetail, activeProjectDetail, activeResume, activeWriteup, activeSliceDemo])
+  }, [activeExperienceDetail, activeProjectDetail, activeResume, activeWriteup, activeSliceDemo, activeProjectsIndex])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -1244,7 +1351,7 @@ export default function App() {
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [])
 
-  const onDetailPage = Boolean(activeExperienceDetail || activeProjectDetail || activeResume || activeWriteup || activeSliceDemo)
+  const onDetailPage = Boolean(activeExperienceDetail || activeProjectDetail || activeResume || activeWriteup || activeSliceDemo || activeProjectsIndex)
   useEffect(() => {
     document.title = metaForRoute(onDetailPage ? detailRoute : '').title
   }, [detailRoute, onDetailPage])
@@ -1288,6 +1395,10 @@ export default function App() {
         ) : activeProjectDetail ? (
           <motion.div key={`proj-${activeProjectDetail.slug}`} {...pageTransition} style={{ minHeight: '100vh' }}>
             <ProjectDetailPage project={activeProjectDetail} />
+          </motion.div>
+        ) : activeProjectsIndex ? (
+          <motion.div key="projects-index" {...pageTransition} style={{ minHeight: '100vh' }}>
+            <ProjectsIndexPage />
           </motion.div>
         ) : activeResume ? (
           <motion.div key="resume" {...pageTransition} style={{ minHeight: '100vh' }}>
@@ -1602,73 +1713,27 @@ export default function App() {
           </Section>
 
           <Section id="projects" label="// 02 — PROJECTS">
-            <ProjectCarousel
-              items={PROJECTS}
-              getKey={(project) => project.slug}
-              getLabel={(project) => project.name}
-              renderItem={(project) => (
-                <motion.article
-                  key={project.name}
-                  className={styles.projectCard}
-                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                  transition={{ duration: shouldReduceMotion ? 0.1 : 0.2, ease: 'easeOut' }}
-                >
-                  <div className={styles.projectMedia}>
-                    <div className={styles.projectMediaHeader}>
-                      {project.featured ? <span className={styles.featuredBadge}>FEATURED</span> : null}
-                      {project.status ? <span className={styles.statusBadge}>{project.status}</span> : null}
-                    </div>
-                    <div className={styles.projectImageFrame}>
-                      <ProjectImage project={project} />
-                    </div>
-                  </div>
-                  <div className={styles.projectBody}>
-                    <div className={styles.projectMeta}>
-                      <div className={styles.projectTags}>
-                        {project.tags.map((tag) => (
-                          <span key={tag} className={styles.projectTag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <p className={styles.projectYear}>{project.year}</p>
-                    </div>
-                    <h2 className={styles.projectTitle}>{project.name}</h2>
-                    <p className={styles.projectDescription}>{project.blurb}</p>
-                    <p className={styles.projectOutcome}>{project.result}</p>
-                    {project.github || project.external || project.slug ? (
-                      <div className={styles.projectLinks}>
-                        {project.github ? (
-                          <a href={project.github} target="_blank" rel="noreferrer">
-                            GitHub
-                          </a>
-                        ) : null}
-                        {project.external ? (
-                          <a href={project.external} target="_blank" rel="noreferrer">
-                            {project.externalLabel || 'Live demo'}
-                          </a>
-                        ) : null}
-                        {project.tryHref ? (
-                          <a href={project.tryHref} onClick={handleDetailNav(project.tryHref)}>
-                            Try the demo
-                          </a>
-                        ) : null}
-                        {project.demo ? (
-                          <a href={project.demo} target="_blank" rel="noreferrer">
-                            Watch demo
-                          </a>
-                        ) : null}
-                        {project.slug ? (
-                          <a href={routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)} onClick={handleDetailNav(routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`))}>
-                            Case study →
-                          </a>
-                        ) : null}
-                      </div>
-                    ) : null}
-                  </div>
-                </motion.article>
-              )}
-            />
+            <FeaturedDemo onNav={handleDetailNav} />
+            <ul className={styles.projectStrip}>
+              {PROJECTS.filter((project) => project.slug !== '5g-network-slicing').map((project) => {
+                const href = routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)
+                return (
+                  <li key={project.slug}>
+                    <a href={href} onClick={handleDetailNav(href)} className={styles.projectStripItem}>
+                      <img src={project.image} alt="" loading="lazy" style={{ objectPosition: project.imagePosition || 'center center' }} />
+                      <strong>{project.name}</strong>
+                      <span>{project.short}</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className={styles.projectStripFooter}>
+              <p>Six projects: networking, full-stack, embedded and client work.</p>
+              <a href={PROJECTS_INDEX_HREF} onClick={handleDetailNav(PROJECTS_INDEX_HREF)}>
+                See all projects →
+              </a>
+            </div>
             <GithubActivity />
           </Section>
 

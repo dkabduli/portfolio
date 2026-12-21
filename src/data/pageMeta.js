@@ -35,6 +35,14 @@ export const PAGES = [
     card: { heading: 'Flood the 5G slice', label: 'Interactive demo', text: 'Flood a shared link, change the queue, and watch real safety pings go from 54.6 ms to 0.52 ms.', image: 'slice-flood-chart.webp', contain: true },
   },
   {
+    path: 'projects',
+    og: 'projects',
+    title: `Projects${SUFFIX}`,
+    description:
+      'Six projects: a 5G network slicing capstone, a network outage replay tool, an AI accessibility app, a client online shop, an embedded red-light camera and a Cisco routing lab.',
+    card: { heading: 'Projects', label: 'Portfolio', text: 'A 5G capstone, a network outage replay tool, an accessibility app, a client shop and two labs.', image: 'slice-flood-chart.webp', contain: true },
+  },
+  {
     path: 'projects/5g-network-slicing',
     og: '5g-network-slicing',
     title: `5G Network Slicing Capstone${SUFFIX}`,
