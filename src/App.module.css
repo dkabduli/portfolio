@@ -4438,19 +4438,39 @@
 
 /* ---------- Projects: featured demo, thumbnail strip, and the /projects/ page ---------- */
 
-.featuredDemo {
+.featuredPair {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.featuredProject {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   border: 2px solid var(--ink);
   background: var(--surface);
   box-shadow: 6px 6px 0 var(--ink);
 }
 
-.featuredDemoCopy {
+.featuredProjectMedia img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  border-bottom: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.featuredProjectBody {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  min-width: 0;
-  padding: 34px 36px 32px;
+  padding: 26px 28px;
+}
+
+.featuredDemoBadge.featuredBadgePlain {
+  background: var(--surface);
 }
 
 .featuredDemoBadge {
@@ -4469,7 +4489,7 @@
 .featuredDemoTitle {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.15rem);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -4513,23 +4533,9 @@
   margin-top: auto;
 }
 
-.featuredDemoMedia {
-  display: flex;
-  align-items: center;
-  padding: 18px;
-  border-left: 2px solid var(--ink);
-  background: #fff;
-}
-
-.featuredDemoMedia img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .projectStrip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
   margin: 34px 0 0;
   padding: 0;
@@ -4714,18 +4720,12 @@
 }
 
 @media (max-width: 960px) {
-  .featuredDemo {
+  .featuredPair {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .featuredDemoMedia {
-    order: -1;
-    border-left: 0;
-    border-bottom: 2px solid var(--ink);
-  }
-
   .projectStrip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .projectsIndexGrid {
@@ -4734,8 +4734,8 @@
 }
 
 @media (max-width: 600px) {
-  .featuredDemoCopy {
-    padding: 24px 20px;
+  .featuredProjectBody {
+    padding: 22px 20px;
   }
 
   .projectStrip {

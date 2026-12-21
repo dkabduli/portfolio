@@ -167,6 +167,11 @@ const PROJECTS = [
     name: 'VisionCompanion',
     slug: 'visioncompanion',
     short: 'AI accessibility app',
+    stats: [
+      { value: '~2 s', label: 'from camera to spoken warning' },
+      { value: '277', label: 'automated tests' },
+      { value: 'EN / FR', label: 'voice and screen' },
+    ],
     year: '2026',
     blurb: 'An AI walking companion that speaks street hazards to blind and low-vision pedestrians. Built at Hack the Hill III.',
     result: 'Warns about a hazard roughly 2 seconds after the camera sees it, in English or French.',
@@ -270,6 +275,10 @@ const PROJECTS = [
     name: '5G Network Slicing Capstone',
     slug: '5g-network-slicing',
     short: 'Three slices on one 5G core',
+    stats: [
+      { value: '56.8 ms', label: 'safety latency, one shared queue' },
+      { value: '0.52 ms', label: 'with a lane per slice' },
+    ],
     year: '2026–27',
     status: 'Ongoing',
     blurb: 'Three isolated 5G slices for an O-Train station, sharing one physical link. Team capstone, in progress.',
@@ -953,42 +962,54 @@ function ExperienceDetailPage({ job }) {
   )
 }
 
-function FeaturedDemo({ onNav }) {
-  const capstoneHref = routeHref(`${PROJECT_ROUTE_PREFIX}5g-network-slicing`)
+const FEATURED_SLUGS = ['visioncompanion', '5g-network-slicing']
+
+function FeaturedProject({ project, onNav }) {
+  const href = routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)
   return (
-    <article className={styles.featuredDemo}>
-      <div className={styles.featuredDemoCopy}>
-        <p className={styles.featuredDemoBadge}>Try it in your browser</p>
-        <h2 className={styles.featuredDemoTitle}>Flood the 5G slice</h2>
-        <p className={styles.featuredDemoText}>
-          Passengers and station safety systems share one link. Flood it, pick how the link handles its queue, and watch what happens to safety
-          traffic. Every dot is a real ping from my capstone testbed.
+    <article className={styles.featuredProject}>
+      <a href={href} onClick={onNav(href)} className={styles.featuredProjectMedia} tabIndex={-1} aria-hidden="true">
+        <img src={project.image} alt="" loading="lazy" style={{ objectPosition: project.imagePosition || 'center center' }} />
+      </a>
+      <div className={styles.featuredProjectBody}>
+        <p className={`${styles.featuredDemoBadge} ${project.featured ? '' : styles.featuredBadgePlain}`.trim()}>
+          {project.featured ? 'Featured' : `● ${project.status}`}
         </p>
+        <h2 className={styles.featuredDemoTitle}>{project.name}</h2>
+        <p className={styles.featuredDemoText}>{project.blurb}</p>
         <dl className={styles.featuredDemoStats}>
-          <div>
-            <dt>56.8 ms</dt>
-            <dd>safety latency, one shared queue</dd>
-          </div>
-          <div>
-            <dt>0.52 ms</dt>
-            <dd>with a lane per slice</dd>
-          </div>
+          {project.stats.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.value}</dt>
+              <dd>{stat.label}</dd>
+            </div>
+          ))}
         </dl>
         <div className={styles.featuredDemoActions}>
-          <a href={SLICE_DEMO_HREF} className={styles.primaryButton} onClick={onNav(SLICE_DEMO_HREF)}>
-            Try the demo
+          {project.tryHref ? (
+            <a href={project.tryHref} className={styles.primaryButton} onClick={onNav(project.tryHref)}>
+              Try the demo
+            </a>
+          ) : (
+            <a href={project.external} className={styles.primaryButton} target="_blank" rel="noreferrer">
+              Open the live app
+            </a>
+          )}
+          {project.demo ? (
+            <a href={project.demo} className={styles.secondaryLink} target="_blank" rel="noreferrer">
+              Watch demo
+            </a>
+          ) : null}
+          <a href={href} className={styles.secondaryLink} onClick={onNav(href)}>
+            Case study →
           </a>
-          <a href={capstoneHref} className={styles.secondaryLink} onClick={onNav(capstoneHref)}>
-            About the capstone →
-          </a>
-          <a href={BUG_WRITEUP_HREF} className={styles.secondaryLink} onClick={onNav(BUG_WRITEUP_HREF)}>
-            How we found a free5GC bug →
-          </a>
+          {project.tryHref ? (
+            <a href={BUG_WRITEUP_HREF} className={styles.secondaryLink} onClick={onNav(BUG_WRITEUP_HREF)}>
+              free5GC bug →
+            </a>
+          ) : null}
         </div>
       </div>
-      <a href={SLICE_DEMO_HREF} className={styles.featuredDemoMedia} onClick={onNav(SLICE_DEMO_HREF)} aria-label="Open the 5G slice demo">
-        <img src={`${BASE}images/slice-flood-chart.webp`} alt="Chart of safety pings: around 55 ms on a shared line, under 1 ms with a lane per slice" loading="lazy" />
-      </a>
     </article>
   )
 }
@@ -1024,7 +1045,6 @@ function ProjectsIndexPage() {
             Six projects from school, hackathons, client work and my own time. Each one has a page with what it does, how it was built and what came
             out of it.
           </p>
-          <FeaturedDemo onNav={internalNav} />
           <ul className={styles.projectsIndexGrid}>
             {PROJECTS.map((project) => {
               const href = routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)
@@ -1043,7 +1063,11 @@ function ProjectsIndexPage() {
                     <p className={styles.projectGridResult}>{project.result}</p>
                     <p className={styles.projectGridTags}>{project.tags.slice(0, 4).join(' · ')}</p>
                     <div className={styles.projectGridLinks}>
-                      {project.external ? (
+                      {project.tryHref ? (
+                        <a href={project.tryHref} onClick={internalNav(project.tryHref)}>
+                          Try the demo
+                        </a>
+                      ) : project.external ? (
                         <a href={project.external} target="_blank" rel="noreferrer">
                           {project.externalLabel || 'Live demo'}
                         </a>
@@ -1722,9 +1746,13 @@ export default function App() {
           </Section>
 
           <Section id="projects" label="// 02 — PROJECTS">
-            <FeaturedDemo onNav={handleDetailNav} />
+            <div className={styles.featuredPair}>
+              {FEATURED_SLUGS.map((slug) => (
+                <FeaturedProject key={slug} project={PROJECTS.find((project) => project.slug === slug)} onNav={handleDetailNav} />
+              ))}
+            </div>
             <ul className={styles.projectStrip}>
-              {PROJECTS.filter((project) => project.slug !== '5g-network-slicing').map((project) => {
+              {PROJECTS.filter((project) => !FEATURED_SLUGS.includes(project.slug)).map((project) => {
                 const href = routeHref(`${PROJECT_ROUTE_PREFIX}${project.slug}`)
                 return (
                   <li key={project.slug}>
