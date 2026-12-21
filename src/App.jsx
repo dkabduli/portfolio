@@ -1595,7 +1595,7 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: shouldReduceMotion ? 0.1 : 0.6, delay: 0.15 }}
                   >
-                    I automate networks and build the software that runs on them.
+                    Network Technology student at Carleton, with internships in network automation and infrastructure.
                   </motion.p>
                   <motion.p
                     className={styles.heroFacts}
